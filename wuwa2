@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>명조: 워더링 웨이브 유튜브 아카이브 | Wuthering Waves Archive</title>
+  <meta name="description" content="명조: 워더링 웨이브(Wuthering Waves / 鳴潮) 공식 유튜브 영상을 버전별·시간순으로 정리한 아카이브" />
+  <style>
+    :root {
+      /* Rover (방랑자) Outfit Color Palette */
+      --obsidian: #0a0b0e;        /* 코트 메인 젯블랙 */
+      --carbon: #13151a;          /* 테일러드 매트 차콜 */
+      --slate: #1c1f27;           /* 레이어드 원단 그레이 */
+      --slate-hover: #242833;
+      --ivory: #f4f1ea;           /* 이너 셔츠 & 안감 아이보리 화이트 */
+      --ivory-soft: #dcd6ca;      /* 부드러운 실크 톤 */
+      --ash: #9a9488;             /* 보조 텍스트 웜 그레이 */
+      --gold: #d6b162;            /* 금장 자수 & 지퍼·버클 앤틱 골드 */
+      --gold-bright: #f2d99b;     /* 성흔(Tacet Mark) / 하이 하이라이트 샴페인 골드 */
+      --gold-deep: #8f7236;       /* 브론즈 골드 라인 */
+      --crimson: #d96b73;         /* 삭제/경고 (절제된 버건디 로즈) */
+
+      --line-subtle: rgba(244, 241, 234, 0.08);
+      --line-gold: rgba(214, 177, 98, 0.28);
+      --line-gold-strong: rgba(242, 217, 155, 0.62);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--obsidian);
+      /* 방랑자 코트의 절제된 블랙 & 미세한 금빛/아이보리 광택 */
+      background-image:
+        radial-gradient(ellipse 65% 42% at 12% -8%, rgba(244, 241, 234, 0.06), transparent 62%),
+        radial-gradient(ellipse 55% 38% at 88% 0%, rgba(214, 177, 98, 0.11), transparent 58%),
+        linear-gradient(180deg, #0b0c10 0%, #090a0d 100%);
+      background-attachment: fixed;
+      color: var(--ivory);
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 11, 14, 0.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-gold);
+    }
+
+    /* 코트 금장 라인 장식 */
+    .topbar::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--ivory-soft) 18%, var(--gold) 50%, var(--ivory-soft) 82%, transparent 100%);
+      opacity: 0.35;
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    /* 방랑자 성흔(Tacet Mark) & 금장 브로치 모티브 */
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #1b1d24 0%, #0d0e12 100%);
+      border: 1px solid var(--line-gold-strong);
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 0 22px rgba(214, 177, 98, 0.16), inset 0 0 0 1px rgba(244, 241, 234, 0.08);
+    }
+
+    .brand-emblem svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--gold-bright);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+    }
+
+    .brand-sub {
+      font-size: 0.69rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .mode-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--obsidian);
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Language Switcher: 블랙 코트 위 아이보리 탭 */
+    .lang-pill {
+      display: inline-flex;
+      background: var(--carbon);
+      border: 1px solid var(--line-gold);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--ash);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lang-pill button:hover {
+      color: var(--ivory);
+    }
+
+    .lang-pill button.active {
+      background: var(--ivory);
+      color: var(--obsidian);
+      box-shadow: 0 2px 10px rgba(244, 241, 234, 0.18);
+    }
+
+    .btn, input, select, textarea {
+      font: inherit;
+      color: var(--ivory);
+      background: var(--carbon);
+      border: 1px solid var(--line-subtle);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #6d6961;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(214, 177, 98, 0.14);
+    }
+
+    .btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-weight: 600;
+      border-color: rgba(244, 241, 234, 0.14);
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: var(--slate);
+      color: var(--gold-bright);
+    }
+
+    .btn-ivory {
+      background: var(--ivory);
+      color: var(--obsidian);
+      border-color: var(--ivory);
+      font-weight: 700;
+    }
+
+    .btn-ivory:hover {
+      background: #ffffff;
+      border-color: var(--gold-bright);
+      color: var(--obsidian);
+      box-shadow: 0 0 18px rgba(244, 241, 234, 0.22);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      border-color: var(--gold-bright);
+      color: #12100a;
+      font-weight: 800;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      color: #0a0906;
+      box-shadow: 0 0 20px rgba(214, 177, 98, 0.34);
+    }
+
+    .btn-danger:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .search-box {
+      min-width: 220px;
+      border-color: rgba(214, 177, 98, 0.22);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 22px 72px;
+    }
+
+    /* Hero Banner: 방랑자 코트의 비대칭 화이트 안감 & 금장 재봉선 모티브 */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #15171d 0%, #0f1116 62%, #191815 100%);
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* 우측 사선 아이보리 & 골드 재봉선 */
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: 12%;
+      width: 2px;
+      height: 220%;
+      background: linear-gradient(180deg, transparent, var(--gold), var(--ivory), transparent);
+      transform: rotate(22deg);
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+    }
+
+    .stat-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--ash);
+    }
+
+    .stat-item strong {
+      color: var(--ivory);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .stat-item strong.gold-num {
+      color: var(--gold-bright);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .channel-link {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.05);
+      border: 1px solid var(--line-gold);
+      transition: all 0.16s ease;
+    }
+
+    .channel-link:hover {
+      background: var(--ivory);
+      color: var(--obsidian);
+      border-color: var(--ivory);
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+      padding: 14px 16px;
+      background: rgba(19, 21, 26, 0.72);
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-right: 6px;
+      font-weight: 700;
+      min-width: 44px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ash);
+      background: var(--obsidian);
+      border: 1px solid rgba(244, 241, 234, 0.09);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--ivory);
+      border-color: var(--line-gold);
+    }
+
+    /* 버전 활성 칩: 아이보리 화이트(방랑자 안감) */
+    .chip.ver-chip.active {
+      background: var(--ivory);
+      color: var(--obsidian);
+      border-color: var(--ivory);
+      font-weight: 800;
+    }
+
+    /* 카테고리 활성 칩: 앤틱 골드(방랑자 금장) */
+    .chip.cat-chip.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #110f0a;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    /* Version Sections */
+    .version-section {
+      margin-bottom: 36px;
+    }
+
+    .version-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-subtle);
+      position: relative;
+    }
+
+    .version-header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 96px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .version-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .version-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(214, 177, 98, 0.6);
+      flex-shrink: 0;
+    }
+
+    .version-count {
+      font-size: 0.76rem;
+      color: var(--gold-bright);
+      background: rgba(214, 177, 98, 0.08);
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line-gold);
+      font-weight: 700;
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1180px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, #16181f 0%, #101217 100%);
+      border: 1px solid rgba(244, 241, 234, 0.09);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--ivory), var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-gold-strong);
+      box-shadow: var(--shadow-card), 0 0 24px rgba(214, 177, 98, 0.10);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #0c0d11;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease, filter 0.28s ease;
+    }
+
+    .card:hover .thumb-wrap img {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(10, 11, 14, 0.05) 35%, rgba(10, 11, 14, 0.72) 100%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(10, 11, 14, 0.84);
+      border: 1.5px solid var(--gold-bright);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(214, 177, 98, 0.42);
+    }
+
+    .play-circle svg {
+      width: 17px;
+      height: 17px;
+      fill: var(--ivory);
+      margin-left: 2px;
+    }
+
+    .order-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(10, 11, 14, 0.82);
+      backdrop-filter: blur(6px);
+      color: var(--ivory);
+      border: 1px solid rgba(214, 177, 98, 0.45);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .card-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.71rem;
+    }
+
+    /* 카테고리 배지: 방랑자 팔레트(아이보리/골드/실버/브론즈/펄)로 통일 */
+    .cat-tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+
+    .cat-tag.version   { background: rgba(214, 177, 98, 0.16); color: var(--gold-bright); border-color: rgba(214, 177, 98, 0.36); }
+    .cat-tag.character { background: rgba(244, 241, 234, 0.12); color: var(--ivory); border-color: rgba(244, 241, 234, 0.28); }
+    .cat-tag.ep        { background: rgba(195, 176, 138, 0.14); color: #e8d5b0; border-color: rgba(195, 176, 138, 0.32); }
+    .cat-tag.broadcast { background: rgba(154, 148, 136, 0.14); color: #d1cbc0; border-color: rgba(154, 148, 136, 0.28); }
+    .cat-tag.special   { background: rgba(168, 134, 72, 0.18); color: #e2c182; border-color: rgba(168, 134, 72, 0.38); }
+
+    .card-ver-mini {
+      color: var(--ash);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .card-title {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.89rem;
+      line-height: 1.48;
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      transition: color 0.16s ease;
+    }
+
+    .card-title:hover {
+      color: var(--gold-bright);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(244, 241, 234, 0.06);
+    }
+
+    .lang-mini {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--ash);
+      letter-spacing: 0.08em;
+    }
+
+    .watch-hint {
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .watch-hint:hover {
+      color: var(--gold-bright);
+    }
+
+    /* Empty State */
+    .empty-box {
+      background: linear-gradient(145deg, rgba(22, 24, 31, 0.85), rgba(13, 14, 18, 0.92));
+      border: 1px dashed var(--line-gold);
+      border-radius: 16px;
+      padding: 58px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .empty-box h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--ivory);
+    }
+
+    .empty-box p {
+      margin: 0;
+      max-width: 520px;
+      color: var(--ash);
+      font-size: 0.89rem;
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 22px 40px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--ash);
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.8 L14.4 9.6 L22.2 12 L14.4 14.4 L12 22.2 L9.6 14.4 L1.8 12 L9.6 9.6 Z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title" id="uiSiteTitle">명조: 워더링 웨이브 유튜브 아카이브</span>
+          </div>
+          <span class="brand-sub">ROVER CHRONICLE // OFFICIAL VIDEO TIMELINE</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-pill" role="group" aria-label="Language Selector">
+          <button type="button" data-lang="kr" class="active">KR</button>
+          <button type="button" data-lang="jp">JP</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <input id="searchInput" class="search-box" type="search" placeholder="제목 또는 캐릭터 검색..." />
+        <button id="sortBtn" type="button" class="btn">오래된순 (시간순)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-banner">
+      <div class="hero-left">
+        <span class="hero-kicker" id="heroKicker">SOLARIS-3 RESONANCE ARCHIVE</span>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="hero-right">
+        <a id="officialChannelLink" class="channel-link" href="https://www.youtube.com/@WW_KR_Official" target="_blank" rel="noopener noreferrer">
+          KR 공식 유튜브 채널 ↗
+        </a>
+      </div>
+    </section>
+
+    <section class="filter-panel">
+      <div class="chip-row" id="versionChips"></div>
+      <div class="chip-row" id="categoryChips"></div>
+    </section>
+
+    <div id="content"></div>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footerLeft">Wuthering Waves Unofficial Fan Archive — 썸네일 또는 제목 클릭 시 공식 YouTube 영상으로 이동합니다.</span>
+    <span>ROVER EDITION · KR / JP / EN</span>
+  </footer>
+
+  <script>
+    const VERSION_ORDER = [
+      "pre", "1.1", "1.2", "1.3", "1.4",
+      "2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8",
+      "2.9", "3.0", "etc"
+    ];
+
+    const CHANNELS = {
+      kr: { name: "@WW_KR_Official", url: "https://www.youtube.com/@WW_KR_Official" },
+      jp: { name: "@wutheringwaves3352", url: "https://www.youtube.com/@wutheringwaves3352" },
+      en: { name: "@WutheringWaves", url: "https://www.youtube.com/@WutheringWaves" }
+    };
+
+    const I18N = {
+      kr: {
+        siteTitle: "명조: 워더링 웨이브 유튜브 아카이브",
+        searchPlaceholder: "제목 또는 캐릭터 검색...",
+        sortAsc: "오래된순 (시간순)",
+        sortDesc: "최신순",
+        channelCta: "KR 공식 유튜브 채널 ↗",
+        verLabel: "버전",
+        catLabel: "분류",
+        all: "전체",
+        watchHint: "YouTube 보기 ↗",
+        versions: { pre: "플레이 시작전~", etc: "기타" },
+        categories: {
+          all: "전체",
+          version: "버전 트레일러",
+          character: "캐릭터 PV",
+          ep: "EP · 음원",
+          broadcast: "선약 방송국",
+          special: "애니 · 특별영상"
+        },
+        statTotal: "아카이브 전체",
+        statShowing: "현재 표시",
+        unit: "개",
+        emptyTitle: "표시할 KR 영상이 없습니다",
+        emptyDesc: "검색어나 필터 조건에 맞는 영상이 없습니다. 필터를 초기화해 다시 확인해 보세요.",
+        emptyCta: "공식 유튜브 채널 바로가기 ↗",
+        footer: "Wuthering Waves 팬 아카이브 — 썸네일 또는 제목 클릭 시 공식 YouTube 영상으로 이동합니다."
+      },
+      jp: {
+        siteTitle: "鳴潮 (Wuthering Waves) YouTube アーカイブ",
+        searchPlaceholder: "タイトル・共鳴者検索...",
+        sortAsc: "古い順 (時系列)",
+        sortDesc: "新しい順",
+        channelCta: "JP 公式YouTubeチャンネル ↗",
+        verLabel: "Ver",
+        catLabel: "分類",
+        all: "すべて",
+        watchHint: "YouTubeで見る ↗",
+        versions: { pre: "リリース前~", etc: "その他" },
+        categories: {
+          all: "すべて",
+          version: "Ver.トレーラー",
+          character: "キャラPV",
+          ep: "EP・楽曲",
+          broadcast: "先約放送局",
+          special: "アニメ・特別映像"
+        },
+        statTotal: "JP 登録数",
+        statShowing: "表示中",
+        unit: "件",
+        emptyTitle: "JPアーカイブは準備中です",
+        emptyDesc: "現在JP言語の登録動画はありません。公式YouTubeチャンネルまたはKRタブをご覧ください。",
+        emptyCta: "JP 公式YouTubeチャンネルを開く ↗",
+        footer: "鳴潮 ファンアーカイブ — サムネイルまたはタイトルをクリックすると公式YouTubeへ移動します。"
+      },
+      en: {
+        siteTitle: "Wuthering Waves YouTube Archive",
+        searchPlaceholder: "Search title or Resonator...",
+        sortAsc: "Chronological",
+        sortDesc: "Latest First",
+        channelCta: "EN Official YouTube ↗",
+        verLabel: "Ver",
+        catLabel: "Type",
+        all: "All",
+        watchHint: "Watch on YouTube ↗",
+        versions: { pre: "Pre-Launch~", etc: "Other" },
+        categories: {
+          all: "All",
+          version: "Version Trailer",
+          character: "Resonator Showcase",
+          ep: "EP & Music",
+          broadcast: "Broadcast",
+          special: "Animation & Special"
+        },
+        statTotal: "EN Total",
+        statShowing: "Showing",
+        unit: "",
+        emptyTitle: "EN Archive Coming Soon",
+        emptyDesc: "No English videos have been published to this archive yet. Visit the official EN YouTube channel or switch to KR.",
+        emptyCta: "Visit Official EN YouTube ↗",
+        footer: "Wuthering Waves Fan Archive — Click any thumbnail or title to open the official YouTube video."
+      }
+    };
+
+    const FALLBACK_VIDEOS = [{"id": "kr-1", "lang": "kr", "version": "pre", "category": "character", "videoId": "iZOTfaUoMdQ", "title": "【명조: 워더링 웨이브】 캐릭터 PV | 빛을 찾아서", "order": 1}, {"id": "kr-2", "lang": "kr", "version": "pre", "category": "character", "videoId": "XzlcUszji0Y", "title": "【명조: 워더링 웨이브】 「산화」 캐릭터 트레일러 | 첫눈이 내릴 무렵", "order": 2}, {"id": "kr-3", "lang": "kr", "version": "pre", "category": "character", "videoId": "hFXX2V0KnW0", "title": "『명조: 워더링 웨이브』「알토」 캐릭터 트레일러 | 베테랑 셀러", "order": 3}, {"id": "kr-4", "lang": "kr", "version": "pre", "category": "character", "videoId": "jDr8G38TfZI", "title": "『명조:워더링 웨이브』 「단근」 캐릭터 트레일러 | 붉은 빛 칼날", "order": 4}, {"id": "kr-5", "lang": "kr", "version": "pre", "category": "character", "videoId": "zR8w0hcroyY", "title": "『명조:워더링 웨이브』 「감심」 캐릭터 트레일러 | 특별한 수행", "order": 5}, {"id": "kr-6", "lang": "kr", "version": "pre", "category": "special", "videoId": "dCX3vtpUVEY", "title": "『명조:워더링 웨이브』 스페셜 애니메이션 | 무음구역", "order": 6}, {"id": "kr-7", "lang": "kr", "version": "pre", "category": "character", "videoId": "SFkVIqn6pj8", "title": "『명조: 워더링 웨이브』 「앙코」 캐릭터 트레일러 | 음메!!!", "order": 7}, {"id": "kr-8", "lang": "kr", "version": "pre", "category": "character", "videoId": "wiYynx8Zb0g", "title": "『명조: 워더링 웨이브』 「능양」 캐릭터 트레일러 | 첫 공연 무대", "order": 8}, {"id": "kr-9", "lang": "kr", "version": "pre", "category": "character", "videoId": "tD2RGqau_5Y", "title": "『명조: 워더링 웨이브』「기염」 캐릭터 트레일러 | 기나긴 밤과의 동행", "order": 9}, {"id": "kr-10", "lang": "kr", "version": "pre", "category": "character", "videoId": "CowQ9rSOAmI", "title": "『명조:워더링 웨이브』「음림」 캐릭터 트레일러 | 그물걷기", "order": 10}, {"id": "kr-11", "lang": "kr", "version": "1.1", "category": "special", "videoId": "OeOrgBhmNJc", "title": "『명조:워더링 웨이브』단편 애니메이션 | 과거와 현재 (금희 용별 애니메이션)", "order": 11}, {"id": "kr-12", "lang": "kr", "version": "1.1", "category": "character", "videoId": "zP5AFKL-3NU", "title": "『명조:워더링 웨이브』「금희」 캐릭터 트레일러 | 평화의 소원", "order": 12}, {"id": "kr-13", "lang": "kr", "version": "1.1", "category": "broadcast", "videoId": "Lu9pkdV6WUY", "title": "[선약 방송국] 심야 채널 | 금희", "order": 13}, {"id": "kr-14", "lang": "kr", "version": "1.1", "category": "ep", "videoId": "GC8OVuw4fhA", "title": "『명조:워더링 웨이브』 1.1 버전 EP | 승소산의 메아리", "order": 14}, {"id": "kr-15", "lang": "kr", "version": "1.1", "category": "character", "videoId": "pmjELAmSLWU", "title": "『명조:워더링 웨이브』「장리」 캐릭터 트레일러 | 착수", "order": 15}, {"id": "kr-16", "lang": "kr", "version": "1.1", "category": "broadcast", "videoId": "7E1xZHGBACE", "title": "[선약 방송국] 심야 채널 | 장리", "order": 16}, {"id": "kr-17", "lang": "kr", "version": "1.2", "category": "version", "videoId": "6g3AkDrcymg", "title": "『명조:워더링 웨이브』 1.2 버전 트레일러 | 달빛의 축복, 인간의 염원", "order": 17}, {"id": "kr-18", "lang": "kr", "version": "1.2", "category": "character", "videoId": "jTvJFj0V4Mw", "title": "『명조:워더링 웨이브』「절지」 캐릭터 트레일러 | 금일 마감 / 긴급 의뢰 / 추가 수정까지? / 맡겨만 주세요!", "order": 18}, {"id": "kr-19", "lang": "kr", "version": "1.2", "category": "ep", "videoId": "A-Jjt_uun18", "title": "『명조:워더링 웨이브』 1.2 버전 EP | 달빛의 소원", "order": 19}, {"id": "kr-20", "lang": "kr", "version": "1.2", "category": "broadcast", "videoId": "V_3qp6O88jo", "title": "[선약 방송국] 심야 채널 | 절지", "order": 20}, {"id": "kr-21", "lang": "kr", "version": "1.2", "category": "character", "videoId": "cx-UQHJ388E", "title": "『명조:워더링 웨이브』「상리요」 캐릭터 트레일러 | 탐구", "order": 21}, {"id": "kr-22", "lang": "kr", "version": "1.2", "category": "broadcast", "videoId": "aqTMQOrNGqo", "title": "[선약 방송국] 심야 채널 | 상리요", "order": 22}, {"id": "kr-23", "lang": "kr", "version": "1.3", "category": "special", "videoId": "iYOcIX7pl38", "title": "『명조:워더링 웨이브』 특별 영상 기록 | 해안의 끝", "order": 23}, {"id": "kr-24", "lang": "kr", "version": "1.3", "category": "version", "videoId": "CYjnmS0TZrQ", "title": "『명조:워더링 웨이브』 1.3 버전 트레일러 | 해안의 끝을 찾아서", "order": 24}, {"id": "kr-25", "lang": "kr", "version": "1.3", "category": "character", "videoId": "BafG2_9R2wU", "title": "『명조:워더링 웨이브』「파수인」 캐릭터 트레일러 | 과거, 그리고 시작", "order": 25}, {"id": "kr-26", "lang": "kr", "version": "1.3", "category": "ep", "videoId": "BCDL6v02XxA", "title": "『명조:워더링 웨이브』 1.3버전 EP | 끝나지 않은 노래", "order": 26}, {"id": "kr-27", "lang": "kr", "version": "1.3", "category": "broadcast", "videoId": "I6k4g7XISY0", "title": "유니버스 채널 특별 시리즈 | 꿈의 해석", "order": 27}, {"id": "kr-28", "lang": "kr", "version": "1.3", "category": "broadcast", "videoId": "SwR0VyLYf_c", "title": "[선약 방송국] 심야 채널 | 파수인", "order": 28}, {"id": "kr-29", "lang": "kr", "version": "1.3", "category": "broadcast", "videoId": "R1fQfogIvQk", "title": "[선약 방송국] 유니버스 채널 | 기염", "order": 29}, {"id": "kr-30", "lang": "kr", "version": "1.3", "category": "broadcast", "videoId": "oAbLoLL8Evo", "title": "[선약 방송국] 심야 채널 | 기염", "order": 30}, {"id": "kr-31", "lang": "kr", "version": "1.4", "category": "version", "videoId": "aSTVyu9rjcw", "title": "『명조:워더링 웨이브』 1.4 버전 트레일러 | 낮의 문을 두드리는 야밤", "order": 31}, {"id": "kr-32", "lang": "kr", "version": "1.4", "category": "character", "videoId": "mTQXZjqn-T4", "title": "『명조:워더링 웨이브』「카멜리아」 캐릭터 트레일러 | 찾았다~", "order": 32}, {"id": "kr-33", "lang": "kr", "version": "1.4", "category": "broadcast", "videoId": "opr6ye_FmvA", "title": "[선약 방송국] 심야 채널 | 카멜리아", "order": 33}, {"id": "kr-34", "lang": "kr", "version": "1.4", "category": "ep", "videoId": "34I6Vdm8sFo", "title": "『명조:워더링 웨이브』 1.4 버전 EP | 수많은 가능성", "order": 34}, {"id": "kr-35", "lang": "kr", "version": "1.4", "category": "broadcast", "videoId": "4NmumHe0L4E", "title": "[선약 방송국] 심야 채널 | 음림", "order": 35}, {"id": "kr-36", "lang": "kr", "version": "1.4", "category": "special", "videoId": "vVPTHtF4v7k", "title": "『명조:워더링 웨이브』 무무물류 대공개", "order": 36}, {"id": "kr-37", "lang": "kr", "version": "2.0", "category": "special", "videoId": "XGx9YEqGyu4", "title": "리나시타 카니발!", "order": 37}, {"id": "kr-38", "lang": "kr", "version": "2.0", "category": "version", "videoId": "9WxS4fXDM2I", "title": "『명조:워더링 웨이브』 2.0 버전 트레일러 | 침묵에 바치는 노랫소리", "order": 38}, {"id": "kr-39", "lang": "kr", "version": "2.0", "category": "special", "videoId": "OcO-qM0gX9c", "title": "『명조:워더링 웨이브』단편 애니메이션 | 카니발의 서막", "order": 39}, {"id": "kr-40", "lang": "kr", "version": "2.0", "category": "special", "videoId": "aqgkM90t4pg", "title": "『명조:워더링 웨이브』 코스튬 트레일러 | 금희 · 복숭아꽃이 피는 날", "order": 40}, {"id": "kr-41", "lang": "kr", "version": "2.0", "category": "character", "videoId": "DylyvoDrq6c", "title": "『명조:워더링 웨이브』「카를로타」 캐릭터 트레일러 | 참회의 연회", "order": 41}, {"id": "kr-42", "lang": "kr", "version": "2.0", "category": "broadcast", "videoId": "4wUvN2dByC0", "title": "[선약 방송국] 심야 채널 | 카를로타", "order": 42}, {"id": "kr-43", "lang": "kr", "version": "2.0", "category": "character", "videoId": "yBFgftZSvGA", "title": "『명조:워더링 웨이브』「로코코」캐릭터 트레일러 | 스포트라이트 아래에서", "order": 43}, {"id": "kr-44", "lang": "kr", "version": "2.0", "category": "broadcast", "videoId": "-JHLZm9SRvE", "title": "[선약 방송국] 심야 채널 | 로코코", "order": 44}, {"id": "kr-45", "lang": "kr", "version": "2.0", "category": "ep", "videoId": "2k7EE5-4nBY", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.0 ── 로코코 「ONE」", "order": 45}, {"id": "kr-46", "lang": "kr", "version": "2.1", "category": "version", "videoId": "5dCqPRU-JIc", "title": "『명조:워더링 웨이브』 2.1 버전 트레일러 | 새의 속삭임, 파도의 노래", "order": 46}, {"id": "kr-47", "lang": "kr", "version": "2.1", "category": "character", "videoId": "77CBDp0fmIc", "title": "『명조:워더링 웨이브』 「페비」캐릭터 트레일러 | 빛의 방향", "order": 47}, {"id": "kr-48", "lang": "kr", "version": "2.1", "category": "ep", "videoId": "jo_DMHZ21VU", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.1 ── 페비 「Daisy Crown」", "order": 48}, {"id": "kr-49", "lang": "kr", "version": "2.1", "category": "broadcast", "videoId": "a1s8E-zN0pQ", "title": "[선약 방송국] 심야 채널 | 페비", "order": 49}, {"id": "kr-50", "lang": "kr", "version": "2.1", "category": "character", "videoId": "9l8_jFc1Yck", "title": "『명조:워더링 웨이브』「브렌트」 캐릭터 트레일러 | 훌륭한 공연", "order": 50}, {"id": "kr-51", "lang": "kr", "version": "2.1", "category": "ep", "videoId": "1XAe0QNWH94", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.1── 브렌트 「자유로운 영혼의왕 (자칭) (DESTINED)」", "order": 51}, {"id": "kr-52", "lang": "kr", "version": "2.1", "category": "broadcast", "videoId": "ietypbv63gw", "title": "[선약 방송국] 심야 채널 | 브렌트", "order": 52}, {"id": "kr-53", "lang": "kr", "version": "2.2", "category": "version", "videoId": "rG-SDosfWsk", "title": "『명조:워더링 웨이브』 2.2 버전 트레일러 | 진위를 가리는 높은 탑", "order": 53}, {"id": "kr-54", "lang": "kr", "version": "2.2", "category": "character", "videoId": "DetT8UDBkZs", "title": "『명조:워더링 웨이브』「칸타렐라」 캐릭터 트레일러 | 미식", "order": 54}, {"id": "kr-55", "lang": "kr", "version": "2.2", "category": "ep", "videoId": "mA4N86eXF9M", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.2── 칸타렐라 「바닷속 환상의 자장가」", "order": 55}, {"id": "kr-56", "lang": "kr", "version": "2.2", "category": "special", "videoId": "qDhfCa27mIY", "title": "『세컨드 솔라리스』 CBT 1주년 트레일러 첫 공개", "order": 56}, {"id": "kr-57", "lang": "kr", "version": "2.2", "category": "broadcast", "videoId": "RwvtkNqnNno", "title": "[선약 방송국] 심야 채널 | 칸타렐라", "order": 57}, {"id": "kr-58", "lang": "kr", "version": "2.3", "category": "version", "videoId": "Td-kB7ZqPgc", "title": "『명조:워더링 웨이브』 2.3 버전 트레일러 | 정열의 노래로 맞이하는 기쁨의 모임", "order": 58}, {"id": "kr-59", "lang": "kr", "version": "2.3", "category": "broadcast", "videoId": "-N5_EujRgWs", "title": "유니버스 채널 야근 코너 | 긴급 대응", "order": 59}, {"id": "kr-60", "lang": "kr", "version": "2.3", "category": "character", "videoId": "OZfqWrB5y7A", "title": "『명조:워더링 웨이브』「젠니」 캐릭터 트레일러 | 야근…? 그럼 해야지", "order": 60}, {"id": "kr-61", "lang": "kr", "version": "2.3", "category": "ep", "videoId": "m1c6yVABvdg", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.3── 젠니 「퇴근?」", "order": 61}, {"id": "kr-62", "lang": "kr", "version": "2.3", "category": "broadcast", "videoId": "xUD-T5vUaUs", "title": "[선약 방송국] 심야 채널 | 젠니", "order": 62}, {"id": "kr-63", "lang": "kr", "version": "2.3", "category": "character", "videoId": "pRaxxWLPJjA", "title": "『명조:워더링 웨이브』「샤콘」 캐릭터 트레일러 | 우리는 언제나 노래하리", "order": 63}, {"id": "kr-64", "lang": "kr", "version": "2.3", "category": "ep", "videoId": "4cgI548DZPM", "title": "『명조:워더링 웨이브』 1주년 조수의 소리 축제 기념 EP | Everflow", "order": 64}, {"id": "kr-65", "lang": "kr", "version": "2.3", "category": "special", "videoId": "q9Le2fd3BsM", "title": "『명조:워더링 웨이브』특별 영상 | 영광의 도시", "order": 65}, {"id": "kr-66", "lang": "kr", "version": "2.3", "category": "ep", "videoId": "obS6uOy8vGs", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.3── 샤콘 「Lulala! Lululala! 」", "order": 66}, {"id": "kr-67", "lang": "kr", "version": "2.4", "category": "special", "videoId": "FGRdPnrabis", "title": "『명조:워더링 웨이브』단편 애니메이션 | 눈부신 빛", "order": 67}, {"id": "kr-68", "lang": "kr", "version": "2.4", "category": "ep", "videoId": "oz8SIlTVJZY", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.4 ──카르티시아 ｢Against the Tide (조수를 거슬러)｣", "order": 68}, {"id": "kr-69", "lang": "kr", "version": "2.4", "category": "version", "videoId": "jl8veuLA5j4", "title": "『명조:워더링 웨이브』 2.4 버전 트레일러 | 환호 속에서 던져진 영예의 왕관", "order": 69}, {"id": "kr-70", "lang": "kr", "version": "2.4", "category": "broadcast", "videoId": "1XR9_H0jNQY", "title": "선약 미리보기 | 일곱 언덕 검투사 선수권 대회", "order": 70}, {"id": "kr-71", "lang": "kr", "version": "2.4", "category": "special", "videoId": "wxcee4ezCHU", "title": "『명조:워더링 웨이브』 특집—— ｢샤콘의 노래｣", "order": 71}, {"id": "kr-72", "lang": "kr", "version": "2.4", "category": "broadcast", "videoId": "nI-T4l8ofug", "title": "[선약 방송국] 심야 채널 | 샤콘", "order": 72}, {"id": "kr-73", "lang": "kr", "version": "2.4", "category": "special", "videoId": "yd18mBfQoEI", "title": "『명조:워더링 웨이브』 코스튬 트레일러 | 아름다운 여름빛 & 월계수의 님프", "order": 73}, {"id": "kr-74", "lang": "kr", "version": "2.4", "category": "character", "videoId": "37lbJ1cZUDg", "title": "『명조:워더링 웨이브』「카르티시아」 캐릭터 트레일러 | 직시", "order": 74}, {"id": "kr-75", "lang": "kr", "version": "2.4", "category": "broadcast", "videoId": "4eg_6Zs2IBA", "title": "[선약 방송국] 심야 채널 | 카르티시아", "order": 75}, {"id": "kr-76", "lang": "kr", "version": "2.4", "category": "character", "videoId": "vMYNEy7yTDk", "title": "『명조:워더링 웨이브』「루파」 캐릭터 트레일러 | 승리의 결실", "order": 76}, {"id": "kr-77", "lang": "kr", "version": "2.4", "category": "ep", "videoId": "bG1M00TcNVw", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.4──루파 「RUNNING FOR YOUR LIFE(목숨 걸고 달려라)(Prod. by Grabbitz)」", "order": 77}, {"id": "kr-78", "lang": "kr", "version": "2.4", "category": "broadcast", "videoId": "oX9LGzNtDYE", "title": "[선약 방송국] 심야 채널 | 루파", "order": 78}, {"id": "kr-79", "lang": "kr", "version": "2.5", "category": "version", "videoId": "vNMS7do_BNM", "title": "『명조:워더링 웨이브』 2.5 버전 트레일러 | 시들지 않는 불멸의 노래", "order": 79}, {"id": "kr-80", "lang": "kr", "version": "2.5", "category": "character", "videoId": "U8KRJMSDKZk", "title": "『명조:워더링 웨이브』「플로로」 캐릭터 트레일러 | 황혼이 없는 미래", "order": 80}, {"id": "kr-81", "lang": "kr", "version": "2.5", "category": "ep", "videoId": "baRqnwTfSHY", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.5 ── 플로로 「피안의 진혼곡」", "order": 81}, {"id": "kr-82", "lang": "kr", "version": "2.5", "category": "broadcast", "videoId": "l1Hc1YIeK14", "title": "[선약 방송국] 심야 채널 | 플로로", "order": 82}, {"id": "kr-83", "lang": "kr", "version": "2.5", "category": "version", "videoId": "bvLavNXWxFQ", "title": "『명조:워더링 웨이브』 스토리 트레일러 | 피날레를 향하여", "order": 83}, {"id": "kr-84", "lang": "kr", "version": "2.6", "category": "version", "videoId": "xqnVINR-Snc", "title": "『명조:워더링 웨이브』 2.6 버전 트레일러 | 뜨겁게 달구는 햇빛, 청량하게 밝히는 달빛", "order": 84}, {"id": "kr-85", "lang": "kr", "version": "2.6", "category": "character", "videoId": "N46owGd3I-c", "title": "『명조:워더링 웨이브』「아우구스타」 캐릭터 트레일러 | 강철이 벼려지듯", "order": 85}, {"id": "kr-86", "lang": "kr", "version": "2.6", "category": "broadcast", "videoId": "0L1Iyf4Y7LE", "title": "[선약 방송국] 모닝 채널 | 아우구스타", "order": 86}, {"id": "kr-87", "lang": "kr", "version": "2.6", "category": "ep", "videoId": "S6FqXL_8dm0", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.6 ──아우구스타 ｢Endless Pulse(끝없는 고동)」", "order": 87}, {"id": "kr-88", "lang": "kr", "version": "2.6", "category": "character", "videoId": "srs0w1EzwBk", "title": "『명조:워더링 웨이브』「유노」 캐릭터 트레일러 | 예언과 거역", "order": 88}, {"id": "kr-89", "lang": "kr", "version": "2.6", "category": "ep", "videoId": "VUEz-wNWkMs", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.6 ──유노 ｢There's No Moonlight This Night(달빛 없는 밤)」", "order": 89}, {"id": "kr-90", "lang": "kr", "version": "2.6", "category": "special", "videoId": "tuvOnGPqF-k", "title": "『명조:워더링 웨이브』 리나시타 스토리 돌아보기 | 다가오는 종장", "order": 90}, {"id": "kr-91", "lang": "kr", "version": "2.6", "category": "broadcast", "videoId": "Qq4Ps_3VUE8", "title": "[선약 방송국] 심야 채널 | 유노", "order": 91}, {"id": "kr-92", "lang": "kr", "version": "2.7", "category": "version", "videoId": "f43mziL8gSs", "title": "『명조:워더링 웨이브』 2.7 버전 트레일러 | 어두운 물결이 드리울 새벽", "order": 92}, {"id": "kr-93", "lang": "kr", "version": "2.7", "category": "character", "videoId": "BtcusH3V6YE", "title": "『명조:워더링 웨이브』「갈브레나」 캐릭터 트레일러 | 사냥꾼", "order": 93}, {"id": "kr-94", "lang": "kr", "version": "2.7", "category": "ep", "videoId": "VkdlwN3Qgh8", "title": "『명조:워더링 웨이브』선약 방송국 EP2.7——갈브레나 「APHELION [Galbrena's Lullaby]」", "order": 94}, {"id": "kr-95", "lang": "kr", "version": "2.7", "category": "broadcast", "videoId": "hmjtZy5fRk8", "title": "[선약 방송국] 심야 채널 | 갈브레나", "order": 95}, {"id": "kr-96", "lang": "kr", "version": "2.7", "category": "special", "videoId": "C2KArsiIdGw", "title": "『명조:워더링 웨이브』 리나시타편 기념 애니메이션 | Beautiful Tomorrow", "order": 96}, {"id": "kr-97", "lang": "kr", "version": "2.7", "category": "character", "videoId": "fleShXIc270", "title": "『명조:워더링 웨이브』「구원」 캐릭터 트레일러 | 사부", "order": 97}, {"id": "kr-98", "lang": "kr", "version": "2.7", "category": "ep", "videoId": "R8bwBsomvOs", "title": "『명조:워더링 웨이브』 선약 방송국 EP 2.7 ──구원 ｢멀다 하지 않는 마음」", "order": 98}, {"id": "kr-99", "lang": "kr", "version": "2.7", "category": "broadcast", "videoId": "MhcsJHToafw", "title": "[선약 방송국] 심야 채널 | 구원", "order": 99}, {"id": "kr-100", "lang": "kr", "version": "2.8", "category": "version", "videoId": "bYEypWdTc0Y", "title": "『명조:워더링 웨이브』 2.8 버전 트레일러 | 호박석에 갇힌 도시로", "order": 100}, {"id": "kr-101", "lang": "kr", "version": "2.8", "category": "broadcast", "videoId": "ST7kdbO65F4", "title": "선약 바로보기 | 호나미 타임시어터", "order": 101}, {"id": "kr-102", "lang": "kr", "version": "2.8", "category": "character", "videoId": "0nEsPqSQeH4", "title": "『명조:워더링 웨이브』「치사」 캐릭터 트레일러 | 재단", "order": 102}, {"id": "kr-103", "lang": "kr", "version": "2.8", "category": "special", "videoId": "QXgcUaj3Ubg", "title": "『명조:워더링 웨이브』 코스튬 트레일러 | 젠니 · 도심 속 티타임", "order": 103}, {"id": "kr-104", "lang": "kr", "version": "2.8", "category": "broadcast", "videoId": "AFbkgs5PQq0", "title": "[선약 방송국] 심야 채널 | 치사", "order": 104}, {"id": "kr-105", "lang": "kr", "version": "2.8", "category": "ep", "videoId": "oGec1z8wBKI", "title": "『명조:워더링 웨이브』선약 방송국 EP 2.8 ──치사 ｢개화」", "order": 105}];
+
+    const state = {
+      lang: "kr",
+      version: "all",
+      category: "all",
+      query: "",
+      sortAsc: true,
+      videos: []
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function formatVersionLabel(ver, lang) {
+      const t = I18N[lang];
+      if (t.versions[ver]) return t.versions[ver];
+      return ver.endsWith("~") ? ver : `${ver}~`;
+    }
+
+    document.querySelectorAll(".lang-pill button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        state.version = "all";
+        state.category = "all";
+        render();
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value.trim().toLowerCase();
+      render();
+    });
+
+    document.getElementById("sortBtn").addEventListener("click", () => {
+      state.sortAsc = !state.sortAsc;
+      render();
+    });
+
+    function render() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === "kr" ? "ko" : state.lang === "jp" ? "ja" : "en";
+      document.getElementById("uiSiteTitle").textContent = t.siteTitle;
+      searchInput.placeholder = t.searchPlaceholder;
+      document.getElementById("sortBtn").textContent = state.sortAsc ? t.sortAsc : t.sortDesc;
+      document.getElementById("footerLeft").textContent = t.footer;
+
+      const ch = CHANNELS[state.lang];
+      const chLink = document.getElementById("officialChannelLink");
+      chLink.href = ch.url;
+      chLink.textContent = `${t.channelCta} (${ch.name})`;
+
+      document.querySelectorAll(".lang-pill button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
+
+      const langVideos = state.videos.filter(v => v.lang === state.lang);
+
+      // Version chips
+      const usedVersions = new Set(langVideos.map(v => v.version));
+      const known = VERSION_ORDER.filter(v => usedVersions.has(v));
+      const extra = [...usedVersions].filter(v => !VERSION_ORDER.includes(v));
+      const versionList = [...known, ...extra];
+
+      const verChipsEl = document.getElementById("versionChips");
+      verChipsEl.innerHTML = [
+        `<span class="chip-label">${escapeHtml(t.verLabel)}</span>`,
+        `<button type="button" class="chip ver-chip ${state.version === "all" ? "active" : ""}" data-ver="all">${escapeHtml(t.all)}</button>`,
+        ...versionList.map(v =>
+          `<button type="button" class="chip ver-chip ${state.version === v ? "active" : ""}" data-ver="${escapeHtml(v)}">${escapeHtml(formatVersionLabel(v, state.lang))}</button>`
+        )
+      ].join("");
+      verChipsEl.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => { state.version = b.dataset.ver; render(); });
+      });
+
+      // Category chips
+      const catKeys = ["all", "version", "character", "ep", "broadcast", "special"];
+      const catChipsEl = document.getElementById("categoryChips");
+      catChipsEl.innerHTML = [
+        `<span class="chip-label">${escapeHtml(t.catLabel)}</span>`,
+        ...catKeys.map(k =>
+          `<button type="button" class="chip cat-chip ${state.category === k ? "active" : ""}" data-cat="${k}">${escapeHtml(t.categories[k])}</button>`
+        )
+      ].join("");
+      catChipsEl.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => { state.category = b.dataset.cat; render(); });
+      });
+
+      // Filter & sort
+      let filtered = langVideos.slice();
+      if (state.version !== "all") filtered = filtered.filter(v => v.version === state.version);
+      if (state.category !== "all") filtered = filtered.filter(v => v.category === state.category);
+      if (state.query) filtered = filtered.filter(v => v.title.toLowerCase().includes(state.query));
+
+      filtered.sort((a, b) => state.sortAsc ? (a.order - b.order) : (b.order - a.order));
+
+      document.getElementById("heroStats").innerHTML = `
+        <span class="stat-item">${escapeHtml(t.statTotal)} <strong class="gold-num">${langVideos.length}${t.unit}</strong></span>
+        <span class="stat-item">${escapeHtml(t.statShowing)} <strong>${filtered.length}${t.unit}</strong></span>
+      `;
+
+      const content = document.getElementById("content");
+      if (filtered.length === 0) {
+        content.innerHTML = `
+          <div class="empty-box">
+            <h3>${escapeHtml(t.emptyTitle)}</h3>
+            <p>${escapeHtml(t.emptyDesc)}</p>
+            <a class="btn btn-ivory" href="${ch.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.emptyCta)}</a>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = new Map();
+      for (const v of filtered) {
+        const key = v.version || "etc";
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(v);
+      }
+
+      content.innerHTML = [...groups.entries()].map(([ver, items]) => `
+        <section class="version-section">
+          <div class="version-header">
+            <h2 class="version-title">
+              <span class="version-diamond" aria-hidden="true"></span>
+              ${escapeHtml(formatVersionLabel(ver, state.lang))}
+            </h2>
+            <span class="version-count">${items.length}${t.unit}</span>
+          </div>
+          <div class="grid">
+            ${items.map(v => {
+              const url = `https://youtu.be/${encodeURIComponent(v.videoId)}`;
+              const thumb = `https://img.youtube.com/vi/${encodeURIComponent(v.videoId)}/hqdefault.jpg`;
+              const catText = t.categories[v.category] || t.categories.special;
+              return `
+                <article class="card">
+                  <a class="thumb-wrap" href="${url}" target="_blank" rel="noopener noreferrer">
+                    <img src="${thumb}" alt="${escapeHtml(v.title)}" loading="lazy" />
+                    <span class="order-tag">#${String(v.order).padStart(3, "0")}</span>
+                    <div class="play-overlay">
+                      <div class="play-circle">
+                        <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                      </div>
+                    </div>
+                  </a>
+                  <div class="card-body">
+                    <div class="card-meta">
+                      <span class="cat-tag ${escapeHtml(v.category)}">${escapeHtml(catText)}</span>
+                      <span class="card-ver-mini">${escapeHtml(formatVersionLabel(ver, state.lang))}</span>
+                    </div>
+                    <a class="card-title" href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(v.title)}">${escapeHtml(v.title)}</a>
+                    <div class="card-footer">
+                      <span class="lang-mini">${escapeHtml(v.lang.toUpperCase())}</span>
+                      <a class="watch-hint" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.watchHint)}</a>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function initArchive() {
+      const loaded = Array.isArray(window.WUWA_ARCHIVE_DATA) ? window.WUWA_ARCHIVE_DATA : FALLBACK_VIDEOS;
+      state.videos = loaded.map((v, i) => ({
+        id: v.id || `${v.lang || "kr"}-${i+1}`,
+        lang: v.lang || "kr",
+        version: v.version || "etc",
+        category: v.category || "special",
+        videoId: v.videoId,
+        title: v.title,
+        order: typeof v.order === "number" ? v.order : i + 1
+      }));
+      render();
+    }
+
+    // Load videos.js with cache-buster so GitHub Pages updates appear immediately
+    (function loadExternalData() {
+      const s = document.createElement("script");
+      s.src = "./videos.js?t=" + Date.now();
+      s.onload = initArchive;
+      s.onerror = initArchive;
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
