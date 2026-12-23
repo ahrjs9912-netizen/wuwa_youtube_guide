@@ -25,6 +25,12 @@
       --line-gold-strong: rgba(242, 217, 155, 0.62);
       --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.55);
       --radius: 12px;
+
+      /* 양옆 스크롤 고정 일러스트 설정 (폭·기본 투명도·전환 속도 조절) */
+      --content-max-width: 1240px;
+      --side-art-opacity: 0.62;
+      --side-art-max-width: 440px;
+      --side-art-fade: 0.42s;
     }
 
     * { box-sizing: border-box; }
@@ -65,7 +71,7 @@
     }
 
     .topbar-inner {
-      max-width: 1380px;
+      max-width: var(--content-max-width);
       margin: 0 auto;
       padding: 14px 22px;
       display: flex;
@@ -258,7 +264,7 @@
 
     /* Main Container */
     main {
-      max-width: 1380px;
+      max-width: var(--content-max-width);
       margin: 0 auto;
       padding: 24px 22px 72px;
     }
@@ -720,7 +726,7 @@
 
     /* Footer */
     .site-footer {
-      max-width: 1380px;
+      max-width: var(--content-max-width);
       margin: 0 auto;
       padding: 20px 22px 40px;
       border-top: 1px solid var(--line-subtle);
@@ -732,9 +738,79 @@
       color: var(--ash);
     }
 
+
+    /* 본문·푸터가 고정 일러스트 위에 표시되도록 계층 분리 */
+    main, .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 스크롤해도 화면 양옆에 고정되는 일러스트 컨테이너 (버전별 부드러운 크로스페이드) */
+    .side-art {
+      position: fixed;
+      top: 68px;
+      bottom: 0;
+      width: calc((100vw - var(--content-max-width)) / 2 + 40px);
+      max-width: var(--side-art-max-width);
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .side-art.left {
+      left: 0;
+      -webkit-mask-image: linear-gradient(to right, #000 68%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 68%, transparent 100%);
+    }
+
+    .side-art.right {
+      right: 0;
+      -webkit-mask-image: linear-gradient(to left, #000 68%, transparent 100%);
+      mask-image: linear-gradient(to left, #000 68%, transparent 100%);
+    }
+
+    .side-art-layer {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0;
+      transition: opacity var(--side-art-fade) ease;
+      will-change: opacity;
+    }
+
+    .side-art.left .side-art-layer {
+      background-position: left bottom;
+    }
+
+    .side-art.right .side-art-layer {
+      background-position: right bottom;
+    }
+
+    .side-art-layer.visible {
+      opacity: var(--side-art-opacity);
+    }
+
+    /* 여백이 좁은 화면(노트북·태블릿·모바일)에서는 자동 숨김 */
+    @media (max-width: 1440px) {
+      .side-art {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- 양옆 스크롤 고정 일러스트 (버전 탭 선택 시 부드럽게 자동 전환) -->
+  <div class="side-art left" id="sideArtLeft" aria-hidden="true">
+    <div class="side-art-layer" data-slot="a"></div>
+    <div class="side-art-layer" data-slot="b"></div>
+  </div>
+  <div class="side-art right" id="sideArtRight" aria-hidden="true">
+    <div class="side-art-layer" data-slot="a"></div>
+    <div class="side-art-layer" data-slot="b"></div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -790,6 +866,145 @@
   </footer>
 
   <script>
+    // =========================================================================
+    // 버전별 양옆 스크롤 고정 일러스트 설정
+    // - art 폴더 안에 아래 파일명대로 이미지를 넣으면 버전 탭 클릭 시 자동 전환됩니다.
+    // - 특정 버전 이미지가 아직 없으면 자동으로 default 이미지(또는 bg-left/right.png)로 대체됩니다.
+    // - 선택 옵션: opacity(개별 투명도), leftPos/rightPos(배치 위치, 예: "left top")
+    // =========================================================================
+    const SIDE_ART_BY_VERSION = {
+      all:   { left: "./art/default-left.png", right: "./art/default-right.png" }, // 전체 탭 (기본 방랑자 등)
+      pre:   { left: "./art/pre-left.png",     right: "./art/pre-right.png" },     // 플레이 시작전~ (기염 · 음림 등)
+      "1.1": { left: "./art/1.1-left.png",     right: "./art/1.1-right.png" },     // 1.1~ (금희 · 장리)
+      "1.2": { left: "./art/1.2-left.png",     right: "./art/1.2-right.png" },     // 1.2~ (절지 · 상리요)
+      "1.3": { left: "./art/1.3-left.png",     right: "./art/1.3-right.png" },     // 1.3~ (파수인)
+      "1.4": { left: "./art/1.4-left.png",     right: "./art/1.4-right.png" },     // 1.4~ (카멜리아)
+      "2.0": { left: "./art/2.0-left.png",     right: "./art/2.0-right.png" },     // 2.0~ (카를로타 · 로코코)
+      "2.1": { left: "./art/2.1-left.png",     right: "./art/2.1-right.png" },     // 2.1~ (페비 · 브렌트)
+      "2.2": { left: "./art/2.2-left.png",     right: "./art/2.2-right.png" },     // 2.2~ (칸타렐라)
+      "2.3": { left: "./art/2.3-left.png",     right: "./art/2.3-right.png" },     // 2.3~ (젠니 · 샤콘)
+      "2.4": { left: "./art/2.4-left.png",     right: "./art/2.4-right.png" },     // 2.4~ (카르티시아 · 루파)
+      "2.5": { left: "./art/2.5-left.png",     right: "./art/2.5-right.png" },     // 2.5~ (플로로)
+      "2.6": { left: "./art/2.6-left.png",     right: "./art/2.6-right.png" },     // 2.6~ (아우구스타 · 유노)
+      "2.7": { left: "./art/2.7-left.png",     right: "./art/2.7-right.png" },     // 2.7~ (갈브레나 · 구원)
+      "2.8": { left: "./art/2.8-left.png",     right: "./art/2.8-right.png" },     // 2.8~ (치사)
+      "2.9": { left: "./art/2.9-left.png",     right: "./art/2.9-right.png" },     // 추후 업데이트용
+      "3.0": { left: "./art/3.0-left.png",     right: "./art/3.0-right.png" },     // 추후 업데이트용
+      etc:   { left: "./art/default-left.png", right: "./art/default-right.png" }  // 기타
+    };
+
+    // 루트 폴더 호환용 최후 폴백 (기존 bg-left.png / bg-right.png 사용 시에도 동작)
+    const SIDE_ART_ROOT_FALLBACK = {
+      left: "./bg-left.png",
+      right: "./bg-right.png"
+    };
+
+    const sideArtController = (() => {
+      const probeCache = new Map();
+      const panels = {
+        left:  { el: null, activeSlot: "a", currentSrc: null, reqId: 0 },
+        right: { el: null, activeSlot: "a", currentSrc: null, reqId: 0 }
+      };
+
+      function probeImage(url) {
+        if (!url) return Promise.resolve(false);
+        if (probeCache.has(url)) return Promise.resolve(probeCache.get(url));
+        return new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => { probeCache.set(url, true); resolve(true); };
+          img.onerror = () => { probeCache.set(url, false); resolve(false); };
+          img.src = url;
+        });
+      }
+
+      async function resolveFirstAvailable(candidates) {
+        const seen = new Set();
+        for (const url of candidates) {
+          if (!url || seen.has(url)) continue;
+          seen.add(url);
+          if (await probeImage(url)) return url;
+        }
+        return null;
+      }
+
+      function applyToSide(side, versionKey) {
+        const panel = panels[side];
+        if (!panel.el) {
+          panel.el = document.getElementById(side === "left" ? "sideArtLeft" : "sideArtRight");
+        }
+        if (!panel.el) return;
+
+        const verCfg = SIDE_ART_BY_VERSION[versionKey] || {};
+        const defaultCfg = SIDE_ART_BY_VERSION.all || {};
+
+        // 후보 탐색 순서:
+        // 1) SIDE_ART_BY_VERSION에 등록된 버전 이미지 (또는 미등록 버전의 ./art/{버전}-left.png)
+        // 2) 전체 탭 기본 이미지 (./art/default-left.png)
+        // 3) 루트 폴더 폴백 (./bg-left.png)
+        const autoVerPath = (versionKey && versionKey !== "all") ? `./art/${versionKey}-${side}.png` : null;
+        const candidates = [
+          verCfg[side],
+          autoVerPath,
+          defaultCfg[side],
+          SIDE_ART_ROOT_FALLBACK[side]
+        ];
+
+        const reqId = ++panel.reqId;
+
+        resolveFirstAvailable(candidates).then(resolvedUrl => {
+          if (reqId !== panel.reqId) return; // 빠르게 탭을 바꾼 경우 이전 요청 무시
+
+          const layers = {
+            a: panel.el.querySelector('[data-slot="a"]'),
+            b: panel.el.querySelector('[data-slot="b"]')
+          };
+
+          if (!resolvedUrl) {
+            layers.a.classList.remove("visible");
+            layers.b.classList.remove("visible");
+            panel.currentSrc = null;
+            return;
+          }
+
+          const customOpacity = verCfg.opacity != null ? String(verCfg.opacity) : "";
+          const customPos = side === "left" ? (verCfg.leftPos || "") : (verCfg.rightPos || "");
+
+          // 이미 같은 이미지가 표시 중이면 스타일만 갱신하고 재페이드 방지
+          if (panel.currentSrc === resolvedUrl && layers[panel.activeSlot].classList.contains("visible")) {
+            layers[panel.activeSlot].style.opacity = customOpacity;
+            layers[panel.activeSlot].style.backgroundPosition = customPos;
+            return;
+          }
+
+          const nextSlot = panel.activeSlot === "a" ? "b" : "a";
+          const nextLayer = layers[nextSlot];
+          const prevLayer = layers[panel.activeSlot];
+
+          nextLayer.style.backgroundImage = `url("${resolvedUrl}")`;
+          nextLayer.style.backgroundPosition = customPos;
+          nextLayer.style.opacity = "";
+
+          // 다음 프레임에 visible 클래스 전환으로 부드러운 크로스페이드 유도
+          requestAnimationFrame(() => {
+            if (reqId !== panel.reqId) return;
+            if (customOpacity) nextLayer.style.opacity = customOpacity;
+            nextLayer.classList.add("visible");
+            prevLayer.classList.remove("visible");
+            prevLayer.style.opacity = "";
+            panel.activeSlot = nextSlot;
+            panel.currentSrc = resolvedUrl;
+          });
+        });
+      }
+
+      return {
+        update(versionKey) {
+          applyToSide("left", versionKey);
+          applyToSide("right", versionKey);
+        }
+      };
+    })();
+
     const VERSION_ORDER = [
       "pre", "1.1", "1.2", "1.3", "1.4",
       "2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8",
@@ -931,6 +1146,7 @@
 
     function render() {
       const t = I18N[state.lang];
+      sideArtController.update(state.version);
       document.documentElement.lang = state.lang === "kr" ? "ko" : state.lang === "jp" ? "ja" : "en";
       document.getElementById("uiSiteTitle").textContent = t.siteTitle;
       searchInput.placeholder = t.searchPlaceholder;
