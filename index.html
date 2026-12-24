@@ -25,8 +25,12 @@
       --shadow-deep: 0 22px 54px rgba(0, 0, 0, 0.65);
 
       --content-max-width: 1140px;
-      --side-art-opacity: 0.55;
+      --side-art-opacity: 0.50;
       --side-art-max-width: 420px;
+
+      /* 배경 영상 가시성 & 암전 오버레이 조절 변수 */
+      --video-bg-opacity: 0.52;         /* 배경 영상 자체 투명도 (0.2 ~ 1.0) */
+      --video-overlay-darkness: 0.56;   /* 영상 위 어두운 비네팅 농도 (0.2 ~ 0.85) */
     }
 
     * { box-sizing: border-box; }
@@ -49,6 +53,68 @@
       flex-direction: column;
     }
 
+    /* =====================================================================
+       Full-Screen Fixed Video Background Layer
+       ===================================================================== */
+    .video-bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .video-bg-wrap.ready {
+      opacity: 1;
+    }
+
+    .video-bg-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: var(--video-bg-opacity);
+      transform: scale(1.01);
+      filter: contrast(1.04) saturate(0.96);
+    }
+
+    /* 방랑자 젯블랙 코트 톤 비네팅 오버레이 (영상 위 텍스트 가독성 유지) */
+    .video-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(10, 11, 14, 0.18) 0%, rgba(10, 11, 14, 0.76) 85%),
+        linear-gradient(
+          180deg,
+          rgba(10, 11, 14, 0.72) 0%,
+          rgba(10, 11, 14, var(--video-overlay-darkness)) 45%,
+          rgba(8, 9, 12, 0.86) 100%
+        );
+    }
+
+    /* 영상 배경이 활성화되면 카드에 반투명 글래스 효과 적용 */
+    body.has-video-bg .portal-hero {
+      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.78);
+    }
+
+    body.has-video-bg .portal-card.guide-card {
+      background:
+        radial-gradient(circle at 92% 8%, rgba(214, 177, 98, 0.18), transparent 48%),
+        linear-gradient(165deg, rgba(25, 26, 32, 0.80) 0%, rgba(16, 18, 23, 0.84) 62%, rgba(25, 22, 16, 0.86) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    body.has-video-bg .portal-card.archive-card {
+      background:
+        radial-gradient(circle at 92% 8%, rgba(244, 241, 234, 0.10), transparent 48%),
+        linear-gradient(165deg, rgba(22, 24, 32, 0.80) 0%, rgba(15, 17, 22, 0.84) 70%, rgba(20, 22, 28, 0.86) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
     /* Fixed Side Illustrations (Portal) */
     .side-art {
       position: fixed;
@@ -57,7 +123,7 @@
       width: calc((100vw - var(--content-max-width)) / 2 + 30px);
       max-width: var(--side-art-max-width);
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
       background-repeat: no-repeat;
       background-size: contain;
       opacity: 0;
@@ -91,7 +157,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 11, 14, 0.88);
+      background: rgba(10, 11, 14, 0.86);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line-gold);
     }
@@ -107,11 +173,12 @@
     .topbar-inner {
       max-width: var(--content-max-width);
       margin: 0 auto;
-      padding: 14px 22px;
+      padding: 13px 22px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
@@ -159,6 +226,208 @@
       font-weight: 600;
     }
 
+    /* Header Right Controls (Media + Language) */
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Background Video Motion Pause/Play Button */
+    .motion-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-gold);
+      background: var(--carbon);
+      color: var(--ivory-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .motion-btn[hidden] {
+      display: none !important;
+    }
+
+    .motion-btn:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      background: var(--slate);
+    }
+
+    .motion-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* Sound Control Pill (Toggle + Volume Slider) */
+    .sound-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      background: var(--carbon);
+      border: 1px solid var(--line-gold);
+      border-radius: 9px;
+      padding: 3px 8px 3px 4px;
+      gap: 7px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sound-pill.active {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(214, 177, 98, 0.22);
+    }
+
+    .sound-toggle-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ivory-soft);
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .sound-toggle-btn:hover {
+      color: var(--ivory);
+      background: rgba(244, 241, 234, 0.06);
+    }
+
+    .sound-pill.active .sound-toggle-btn {
+      background: linear-gradient(135deg, rgba(242, 217, 155, 0.20), rgba(214, 177, 98, 0.12));
+      color: var(--gold-bright);
+    }
+
+    /* 미디어 준비 완료 시 은은한 골드 포인트 점 */
+    .sound-ready-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px var(--gold-bright);
+      display: none;
+    }
+
+    .sound-pill.media-ready:not(.active) .sound-ready-dot {
+      display: inline-block;
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .icon-muted {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      flex-shrink: 0;
+    }
+
+    .sound-pill.active .icon-muted {
+      display: none;
+    }
+
+    /* Equalizer Bars when Sound is ON */
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      width: 14px;
+      flex-shrink: 0;
+    }
+
+    .sound-pill.active .eq-bars {
+      display: inline-flex;
+    }
+
+    .eq-bars span {
+      flex: 1;
+      background: var(--gold-bright);
+      border-radius: 1px;
+      animation: eqBounce 0.85s infinite ease-in-out alternate;
+    }
+
+    .eq-bars span:nth-child(1) { height: 45%; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 100%; animation-delay: 0.22s; }
+    .eq-bars span:nth-child(3) { height: 65%; animation-delay: 0.42s; }
+
+    @keyframes eqBounce {
+      0% { height: 28%; }
+      100% { height: 100%; }
+    }
+
+    .volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      padding-left: 6px;
+      border-left: 1px solid rgba(244, 241, 234, 0.10);
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 66px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 1.5px solid var(--obsidian);
+      box-shadow: 0 0 8px rgba(214, 177, 98, 0.55);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .volume-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    .volume-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 1.5px solid var(--obsidian);
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .volume-wrap { display: none; }
+      .sound-pill { padding-right: 4px; }
+    }
+
     .lang-pill {
       display: inline-flex;
       background: var(--carbon);
@@ -194,7 +463,7 @@
     /* Main Portal Content */
     main {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       flex: 1;
       max-width: var(--content-max-width);
       width: 100%;
@@ -223,13 +492,14 @@
       gap: 9px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(214, 177, 98, 0.10);
+      background: rgba(214, 177, 98, 0.12);
       border: 1px solid var(--line-gold);
       color: var(--gold-bright);
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
+      backdrop-filter: blur(8px);
     }
 
     .hero-eyebrow-dot {
@@ -260,7 +530,7 @@
       font-size: 0.96rem;
       line-height: 1.72;
       color: var(--ivory-soft);
-      opacity: 0.88;
+      opacity: 0.92;
       word-break: keep-all;
     }
 
@@ -319,7 +589,7 @@
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
-    /* DiagonalRover coat tailoring line */
+    /* Diagonal Rover coat tailoring line */
     .portal-card::after {
       content: "";
       position: absolute;
@@ -493,7 +763,7 @@
       font-size: 0.9rem;
       line-height: 1.65;
       color: var(--ivory-soft);
-      opacity: 0.9;
+      opacity: 0.92;
       word-break: keep-all;
     }
 
@@ -501,7 +771,7 @@
       margin: 0;
       padding: 14px 16px;
       list-style: none;
-      background: rgba(10, 11, 14, 0.55);
+      background: rgba(10, 11, 14, 0.58);
       border: 1px solid var(--line-subtle);
       border-radius: 12px;
       display: flex;
@@ -589,7 +859,7 @@
     /* Footer */
     .site-footer {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: var(--content-max-width);
       width: 100%;
       margin: 0 auto;
@@ -613,10 +883,47 @@
     .footer-channel:hover {
       text-decoration: underline;
     }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      max-width: 380px;
+      background: rgba(19, 21, 26, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: var(--shadow-deep);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
-  <!-- 양옆 스크롤 고정 일러스트 (art/portal-left.png 또는 art/default-left.png 자동 탐색) -->
+  <!-- 전체 화면 고정 배경 영상 레이어 (media/portal-bg.mp4 또는 .webm 자동 감지) -->
+  <div class="video-bg-wrap" id="videoBgWrap" aria-hidden="true">
+    <video id="bgVideo" class="video-bg-media" autoplay loop muted playsinline preload="auto"></video>
+    <div class="video-bg-overlay"></div>
+  </div>
+
+  <!-- 별도 배경 사운드(BGM) 오디오 요소 (media/portal-bgm.mp3 등 자동 감지) -->
+  <audio id="bgmAudio" loop preload="auto"></audio>
+
+  <!-- 양옆 스크롤 고정 일러스트 (선택 사용: art/portal-left.png 또는 art/default-left.png) -->
   <div class="side-art left" id="portalSideLeft" aria-hidden="true"></div>
   <div class="side-art right" id="portalSideRight" aria-hidden="true"></div>
 
@@ -634,10 +941,41 @@
         </div>
       </div>
 
-      <div class="lang-pill" role="group" aria-label="Language Selector">
-        <button type="button" data-lang="kr" class="active">KR</button>
-        <button type="button" data-lang="jp">JP</button>
-        <button type="button" data-lang="en">EN</button>
+      <div class="header-controls">
+        <!-- 배경 영상 일시정지 / 재생 버튼 (배경 영상 파일이 감지될 때만 자동 표시) -->
+        <button type="button" class="motion-btn" id="videoToggleBtn" hidden aria-label="배경 영상 재생 전환">
+          <svg id="videoToggleIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+          <span id="videoToggleLabel">배경 정지</span>
+        </button>
+
+        <!-- 사운드 ON/OFF 토글 + 볼륨 슬라이더 -->
+        <div class="sound-pill" id="soundPill">
+          <button type="button" class="sound-toggle-btn" id="soundToggleBtn" aria-pressed="false">
+            <svg class="icon-muted" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span id="soundBtnLabel">사운드 OFF</span>
+            <span class="sound-ready-dot" aria-hidden="true"></span>
+          </button>
+          <div class="volume-wrap">
+            <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="40" aria-label="사운드 볼륨" />
+          </div>
+        </div>
+
+        <!-- 언어 선택 -->
+        <div class="lang-pill" role="group" aria-label="Language Selector">
+          <button type="button" data-lang="kr" class="active">KR</button>
+          <button type="button" data-lang="jp">JP</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
       </div>
     </div>
   </header>
@@ -742,7 +1080,39 @@
     </a>
   </footer>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
+    // =========================================================================
+    // 대문 사이트 배경 영상 & 사운드(BGM) 설정
+    // - media/ 폴더(또는 최상단 폴더)에 아래 파일명으로 넣으면 자동으로 인식해 재생합니다.
+    // - 별도 음원(portal-bgm.mp3 등)이 있으면 해당 음원을 우선 재생하고,
+    //   별도 음원이 없으면 배경 영상(portal-bg.mp4) 자체의 오디오 트랙을 재생합니다.
+    // =========================================================================
+    const PORTAL_MEDIA_CONFIG = {
+      videoCandidates: [
+        "./media/portal-bg.webm",
+        "./media/portal-bg.mp4",
+        "./portal-bg.webm",
+        "./portal-bg.mp4"
+      ],
+      posterCandidates: [
+        "./media/portal-poster.jpg",
+        "./media/portal-poster.png",
+        "./media/portal-poster.webp"
+      ],
+      bgmCandidates: [
+        "./media/portal-bgm.mp3",
+        "./media/portal-bgm.ogg",
+        "./media/portal-bgm.m4a",
+        "./bgm.mp3"
+      ],
+      useVideoAudioFallback: true,     // 별도 BGM 파일이 없을 때 배경 영상의 자체 소리를 사용할지 여부
+      defaultVolume: 0.40,             // 초기 기본 볼륨 (0.0 ~ 1.0)
+      pauseWhenTabHidden: true,        // 다른 브라우저 탭(예: 유튜브 새 탭)을 볼 때 사운드 자동 일시정지
+      autoSoundOnFirstClick: false     // true로 변경 시 화면 빈 곳 첫 클릭에 사운드 자동 켜짐
+    };
+
     const CHANNELS = {
       kr: { name: "@WW_KR_Official", url: "https://www.youtube.com/@WW_KR_Official" },
       jp: { name: "@wutheringwaves3352", url: "https://www.youtube.com/@wutheringwaves3352" },
@@ -755,6 +1125,11 @@
         eyebrow: "SOLARIS-3 VIEWING COMPASS",
         heroHeadingHtml: '당신의 여정을 앞지르지 않는<br /><span class="gold-accent">명조 공식 영상 가이드 & 아카이브</span>',
         heroDesc: "공식 유튜브 트레일러·단편 애니메이션·EP에는 후반부 스토리 전개나 미등장 공명자 등 주요 스포일러가 포함될 수 있습니다. 현재 본인의 게임 진행 상황에 맞는 시청 방식을 선택해 입장하세요.",
+        soundOn: "사운드 ON",
+        soundOff: "사운드 OFF",
+        videoPause: "배경 정지",
+        videoPlay: "배경 재생",
+        noMediaToast: "media/ 폴더에 사운드(portal-bgm.mp3) 또는 배경 영상(portal-bg.mp4) 파일을 추가하면 재생됩니다.",
         gBadge: "SPOILER-FREE GUIDE",
         gPill: "스포일러 방지 · 추천",
         gTitle: "진행도별 영상 시청 가이드",
@@ -789,6 +1164,11 @@
         eyebrow: "SOLARIS-3 VIEWING COMPASS",
         heroHeadingHtml: 'あなたの旅路を追い越さない<br /><span class="gold-accent">鳴潮 公式映像ガイド＆アーカイブ</span>',
         heroDesc: "公式YouTubeのトレーラー・短編アニメ・EPには、終盤のストーリー展開や未登場の共鳴者などのネタバレが含まれる場合があります。現在のゲーム進行状況に合わせてサイトを選択してください。",
+        soundOn: "サウンド ON",
+        soundOff: "サウンド OFF",
+        videoPause: "背景停止",
+        videoPlay: "背景再生",
+        noMediaToast: "media/ フォルダに音声(portal-bgm.mp3)または背景動画(portal-bg.mp4)を追加すると再生されます。",
         gBadge: "SPOILER-FREE GUIDE",
         gPill: "ネタバレ防止 · おすすめ",
         gTitle: "進行度別 映像視聴ガイド",
@@ -823,6 +1203,11 @@
         eyebrow: "SOLARIS-3 VIEWING COMPASS",
         heroHeadingHtml: 'Watch Without Outrunning Your Journey<br /><span class="gold-accent">Wuthering Waves Video Guide & Archive</span>',
         heroDesc: "Official YouTube trailers, animated shorts, and EPs often contain major late-story spoilers and unencountered Resonators. Choose how you want to explore based on your current in-game story progress.",
+        soundOn: "SOUND ON",
+        soundOff: "SOUND OFF",
+        videoPause: "Pause BG",
+        videoPlay: "Play BG",
+        noMediaToast: "Add portal-bgm.mp3 or portal-bg.mp4 inside the media/ folder to enable background playback.",
         gBadge: "SPOILER-FREE GUIDE",
         gPill: "Spoiler-Free · Recommended",
         gTitle: "Story Progression Viewing Guide",
@@ -867,10 +1252,39 @@
       return "kr";
     }
 
+    function loadSavedVolume() {
+      try {
+        const v = parseFloat(localStorage.getItem("wuwa_portal_volume"));
+        if (!Number.isNaN(v) && v >= 0 && v <= 1) return v;
+      } catch (_) {}
+      return PORTAL_MEDIA_CONFIG.defaultVolume;
+    }
+
     const state = {
       lang: detectInitialLang(),
-      counts: { kr: 105, jp: 0, en: 0 }
+      counts: { kr: 105, jp: 0, en: 0 },
+      soundOn: false,
+      videoPaused: false,
+      volume: loadSavedVolume()
     };
+
+    const mediaState = {
+      videoReady: false,
+      bgmReady: false,
+      soundSource: null, // "bgm" | "video" | null
+      fadeTimer: null,
+      wasSoundOnBeforeHide: false,
+      wasVideoPlayingBeforeHide: false
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, c => ({
@@ -878,6 +1292,266 @@
       }[c]));
     }
 
+    // =========================================================================
+    // Media & Sound Controller
+    // =========================================================================
+    const bgVideo = document.getElementById("bgVideo");
+    const videoBgWrap = document.getElementById("videoBgWrap");
+    const bgmAudio = document.getElementById("bgmAudio");
+    const soundPill = document.getElementById("soundPill");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundBtnLabel = document.getElementById("soundBtnLabel");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const videoToggleBtn = document.getElementById("videoToggleBtn");
+    const videoToggleIcon = document.getElementById("videoToggleIcon");
+    const videoToggleLabel = document.getElementById("videoToggleLabel");
+
+    volumeSlider.value = String(Math.round(state.volume * 100));
+
+    function refreshSoundSource() {
+      if (mediaState.bgmReady) {
+        mediaState.soundSource = "bgm";
+      } else if (mediaState.videoReady && PORTAL_MEDIA_CONFIG.useVideoAudioFallback) {
+        mediaState.soundSource = "video";
+      } else {
+        mediaState.soundSource = null;
+      }
+      soundPill.classList.toggle("media-ready", Boolean(mediaState.soundSource));
+    }
+
+    function updateMediaControlsUI() {
+      const t = PORTAL_I18N[state.lang];
+      soundPill.classList.toggle("active", state.soundOn);
+      soundToggleBtn.setAttribute("aria-pressed", state.soundOn ? "true" : "false");
+      soundBtnLabel.textContent = state.soundOn ? t.soundOn : t.soundOff;
+
+      if (mediaState.videoReady) {
+        videoToggleBtn.hidden = false;
+        videoToggleLabel.textContent = state.videoPaused ? t.videoPlay : t.videoPause;
+        videoToggleIcon.innerHTML = state.videoPaused
+          ? '<polygon points="6,4 20,12 6,20" />'
+          : '<rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" />';
+      }
+    }
+
+    function fadeVolumeTo(mediaEl, targetVol) {
+      clearInterval(mediaState.fadeTimer);
+      let current = Math.min(0.03, targetVol);
+      mediaEl.volume = current;
+      const step = Math.max(0.02, targetVol / 14);
+      mediaState.fadeTimer = setInterval(() => {
+        current = Math.min(targetVol, current + step);
+        mediaEl.volume = current;
+        if (current >= targetVol) {
+          clearInterval(mediaState.fadeTimer);
+        }
+      }, 35);
+    }
+
+    async function setSoundEnabled(enable) {
+      refreshSoundSource();
+      if (!mediaState.soundSource) {
+        state.soundOn = false;
+        updateMediaControlsUI();
+        if (enable) showToast(PORTAL_I18N[state.lang].noMediaToast);
+        return;
+      }
+
+      if (enable) {
+        if (state.volume <= 0.01) {
+          state.volume = PORTAL_MEDIA_CONFIG.defaultVolume;
+          volumeSlider.value = String(Math.round(state.volume * 100));
+          try { localStorage.setItem("wuwa_portal_volume", String(state.volume)); } catch (_) {}
+        }
+
+        try {
+          if (mediaState.soundSource === "bgm") {
+            bgVideo.muted = true;
+            fadeVolumeTo(bgmAudio, state.volume);
+            await bgmAudio.play();
+          } else if (mediaState.soundSource === "video") {
+            bgmAudio.pause();
+            if (bgVideo.paused) {
+              state.videoPaused = false;
+              await bgVideo.play();
+            }
+            bgVideo.muted = false;
+            fadeVolumeTo(bgVideo, state.volume);
+          }
+          state.soundOn = true;
+        } catch (_) {
+          state.soundOn = false;
+        }
+      } else {
+        clearInterval(mediaState.fadeTimer);
+        bgmAudio.pause();
+        bgVideo.muted = true;
+        state.soundOn = false;
+      }
+
+      updateMediaControlsUI();
+    }
+
+    soundToggleBtn.addEventListener("click", () => {
+      setSoundEnabled(!state.soundOn);
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      const nextVol = Math.max(0, Math.min(1, Number(volumeSlider.value) / 100));
+      state.volume = nextVol;
+      try { localStorage.setItem("wuwa_portal_volume", String(nextVol)); } catch (_) {}
+
+      clearInterval(mediaState.fadeTimer);
+      bgmAudio.volume = nextVol;
+      bgVideo.volume = nextVol;
+
+      if (nextVol === 0 && state.soundOn) {
+        setSoundEnabled(false);
+      } else if (nextVol > 0 && !state.soundOn && mediaState.soundSource) {
+        setSoundEnabled(true);
+      }
+    });
+
+    videoToggleBtn.addEventListener("click", () => {
+      if (!mediaState.videoReady) return;
+      if (bgVideo.paused) {
+        bgVideo.play().catch(() => {});
+        state.videoPaused = false;
+      } else {
+        bgVideo.pause();
+        state.videoPaused = true;
+        if (state.soundOn && mediaState.soundSource === "video") {
+          setSoundEnabled(false);
+        }
+      }
+      updateMediaControlsUI();
+    });
+
+    // 다른 탭을 보는 동안(예: 공식 유튜브 새 탭 열람 시) 사운드 겹침 방지 자동 일시정지
+    document.addEventListener("visibilitychange", () => {
+      if (!PORTAL_MEDIA_CONFIG.pauseWhenTabHidden) return;
+      if (document.hidden) {
+        mediaState.wasSoundOnBeforeHide = state.soundOn;
+        mediaState.wasVideoPlayingBeforeHide = mediaState.videoReady && !bgVideo.paused;
+        if (state.soundOn) {
+          clearInterval(mediaState.fadeTimer);
+          bgmAudio.pause();
+          bgVideo.muted = true;
+        }
+        if (mediaState.wasVideoPlayingBeforeHide) {
+          bgVideo.pause();
+        }
+      } else {
+        if (mediaState.wasVideoPlayingBeforeHide && !state.videoPaused) {
+          bgVideo.play().catch(() => {});
+        }
+        if (mediaState.wasSoundOnBeforeHide && state.soundOn) {
+          if (mediaState.soundSource === "bgm") {
+            bgmAudio.volume = state.volume;
+            bgmAudio.play().catch(() => {});
+          } else if (mediaState.soundSource === "video") {
+            bgVideo.volume = state.volume;
+            bgVideo.muted = false;
+          }
+        }
+      }
+    });
+
+    // 선택 옵션: 화면 빈 곳 첫 클릭 시 사운드 자동 활성화
+    if (PORTAL_MEDIA_CONFIG.autoSoundOnFirstClick) {
+      const onFirstInteract = (e) => {
+        if (e.target.closest("a, #soundPill, #videoToggleBtn")) return;
+        document.removeEventListener("click", onFirstInteract);
+        if (!state.soundOn && mediaState.soundSource) {
+          setSoundEnabled(true);
+        }
+      };
+      document.addEventListener("click", onFirstInteract);
+    }
+
+    // 배경 영상 후보 순차 탐색 (file:// 로컬 실행 및 GitHub Pages 모두 호환)
+    (function initBackgroundVideo() {
+      // 포스터 이미지 탐색 (있을 때만 적용)
+      (async () => {
+        for (const pUrl of PORTAL_MEDIA_CONFIG.posterCandidates) {
+          const ok = await new Promise(res => {
+            const img = new Image();
+            img.onload = () => res(true);
+            img.onerror = () => res(false);
+            img.src = pUrl;
+          });
+          if (ok) {
+            bgVideo.poster = pUrl;
+            break;
+          }
+        }
+      })();
+
+      const list = PORTAL_MEDIA_CONFIG.videoCandidates || [];
+      let idx = 0;
+
+      function tryNextVideo() {
+        if (idx >= list.length) return;
+        const candidate = list[idx++];
+        bgVideo.src = candidate;
+        bgVideo.load();
+      }
+
+      bgVideo.addEventListener("loadeddata", () => {
+        if (mediaState.videoReady) return;
+        mediaState.videoReady = true;
+        document.body.classList.add("has-video-bg");
+        videoBgWrap.classList.add("ready");
+        bgVideo.muted = true;
+        bgVideo.play().catch(() => {
+          state.videoPaused = true;
+        });
+        refreshSoundSource();
+        updateMediaControlsUI();
+      });
+
+      bgVideo.addEventListener("error", () => {
+        if (!mediaState.videoReady) tryNextVideo();
+      });
+
+      tryNextVideo();
+    })();
+
+    // 별도 BGM 오디오 후보 순차 탐색
+    (function initBackgroundAudio() {
+      const list = PORTAL_MEDIA_CONFIG.bgmCandidates || [];
+      let idx = 0;
+
+      function tryNextAudio() {
+        if (idx >= list.length) return;
+        const candidate = list[idx++];
+        bgmAudio.src = candidate;
+        bgmAudio.load();
+      }
+
+      bgmAudio.addEventListener("loadedmetadata", () => {
+        if (mediaState.bgmReady) return;
+        mediaState.bgmReady = true;
+        // 이미 영상 오디오로 재생 중이었다면 별도 BGM으로 부드럽게 전환
+        if (state.soundOn && mediaState.soundSource === "video") {
+          bgVideo.muted = true;
+          bgmAudio.volume = state.volume;
+          bgmAudio.play().catch(() => {});
+        }
+        refreshSoundSource();
+        updateMediaControlsUI();
+      });
+
+      bgmAudio.addEventListener("error", () => {
+        if (!mediaState.bgmReady) tryNextAudio();
+      });
+
+      tryNextAudio();
+    })();
+
+    // =========================================================================
+    // Portal Text & Language Rendering
+    // =========================================================================
     function renderPortal() {
       const t = PORTAL_I18N[state.lang];
       document.documentElement.lang = state.lang === "kr" ? "ko" : state.lang === "jp" ? "ja" : "en";
@@ -924,6 +1598,8 @@
       const chEl = document.getElementById("uiOfficialChannel");
       chEl.href = ch.url;
       chEl.textContent = `${t.officialLabel} (${ch.name}) ↗`;
+
+      updateMediaControlsUI();
     }
 
     document.querySelectorAll(".lang-pill button").forEach(btn => {
@@ -934,7 +1610,7 @@
       });
     });
 
-    // Optional: Load live video counts from videos.js if available
+    // Load live video counts from videos.js if available
     (function loadVideoCounts() {
       const s = document.createElement("script");
       s.src = "./videos.js?t=" + Date.now();
