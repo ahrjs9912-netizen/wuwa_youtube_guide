@@ -1,12 +1,12 @@
-// 명조: 워더링 웨이브 포털 대문 유튜브 배경 & 아카이브 공식 데이터
-// admin.html에서 편집 후 'videos.js 저장 (배포용)'으로 덮어쓰기하세요.
+// 명조: 워더링 웨이브 유튜브 아카이브 공식 데이터
+// admin.html에서 편집 후 GitHub 저장소에 덮어쓰기하세요.
 window.WUWA_PORTAL_BG = {
-  "customized": false,
-  "youtubeUrl": "https://youtu.be/iZOTfaUoMdQ",
+  "customized": true,
+  "youtubeUrl": "https://youtu.be/AWFScyR7smI",
   "youtubeByLang": {
     "kr": "",
-    "jp": "",
-    "en": ""
+    "jp": "https://youtu.be/BaB7ay0epZ0",
+    "en": "https://youtu.be/R8htow_6tRc"
   },
   "startSeconds": 0,
   "endSeconds": 0,
@@ -959,5 +959,14 @@ window.WUWA_ARCHIVE_DATA = [
     "videoId": "oGec1z8wBKI",
     "title": "『명조:워더링 웨이브』선약 방송국 EP 2.8 ──치사 ｢개화」",
     "order": 105
+  },
+  {
+    "id": "jp-1797995454363-t6n5",
+    "lang": "jp",
+    "version": "pre",
+    "category": "character",
+    "videoId": "aTPJerdLI5o",
+    "title": "『鳴潮』キャラクターPV：光る朝",
+    "order": 1
   }
 ];
