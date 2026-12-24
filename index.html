@@ -68,26 +68,35 @@
       transition: opacity 0.9s ease;
     }
 
-    .video-bg-wrap.poster-ready,
+    .video-bg-wrap.yt-playing,
+    .video-bg-wrap.yt-fallback,
     .video-bg-wrap.ready {
       opacity: 1;
     }
 
-    /* 유튜브 로딩 전/로컬 환경 대기용 고화질 썸네일 배경 */
+    /* 로컬(file://) 또는 임베드 제한 시에만 표시되는 폴백 썸네일 (재생 중에는 완전히 숨김) */
     .yt-poster-backdrop {
       position: absolute;
       inset: 0;
       background-position: center center;
       background-repeat: no-repeat;
       background-size: cover;
-      opacity: calc(var(--video-bg-opacity) * 0.72);
+      opacity: 0;
+      visibility: hidden;
       transform: scale(1.04);
       filter: blur(2px) contrast(1.03) saturate(0.95);
-      transition: opacity 0.8s ease;
+      transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+    }
+
+    .video-bg-wrap.yt-fallback:not(.yt-playing) .yt-poster-backdrop {
+      opacity: calc(var(--video-bg-opacity) * 0.65);
+      visibility: visible;
+      transition: opacity 0.6s ease, visibility 0s linear 0s;
     }
 
     .video-bg-wrap.yt-playing .yt-poster-backdrop {
-      opacity: calc(var(--video-bg-opacity) * 0.35);
+      opacity: 0 !important;
+      visibility: hidden !important;
     }
 
     /* 16:9 유튜브 IFrame을 모든 화면 비율(울트라와이드/모바일 포함)에 빈틈없이 꽉 채우는 커버 레이어 */
@@ -1445,13 +1454,17 @@
         // 유튜브에서 maxresdefault가 없으면 120x90 플레이스홀더 이미지를 반환함
         const chosen = probe.naturalWidth > 200 ? maxRes : hqRes;
         ytPosterBackdrop.style.backgroundImage = `url("${chosen}")`;
-        document.body.classList.add("has-video-bg");
-        videoBgWrap.classList.add("poster-ready");
+        if (window.location.protocol === "file:") {
+          document.body.classList.add("has-video-bg");
+          videoBgWrap.classList.add("yt-fallback");
+        }
       };
       probe.onerror = () => {
         ytPosterBackdrop.style.backgroundImage = `url("${hqRes}")`;
-        document.body.classList.add("has-video-bg");
-        videoBgWrap.classList.add("poster-ready");
+        if (window.location.protocol === "file:") {
+          document.body.classList.add("has-video-bg");
+          videoBgWrap.classList.add("yt-fallback");
+        }
       };
       probe.src = maxRes;
     }
@@ -1762,9 +1775,11 @@
               if (ev.data === 1) {
                 mediaState.ytErrorCode = null;
                 state.videoPaused = false;
+                document.body.classList.add("has-video-bg");
+                videoBgWrap.classList.remove("yt-fallback");
                 setTimeout(() => {
                   videoBgWrap.classList.add("yt-playing");
-                }, 160);
+                }, 260);
                 updateMediaControlsUI();
               } else if (ev.data === 0) {
                 const startSec2 = Math.max(0, Number(PORTAL_MEDIA_CONFIG.startSeconds) || 0);
@@ -1776,7 +1791,9 @@
             },
             onError: (ev) => {
               mediaState.ytErrorCode = ev.data || 150;
+              document.body.classList.add("has-video-bg");
               videoBgWrap.classList.remove("yt-playing");
+              videoBgWrap.classList.add("yt-fallback");
               updateMediaControlsUI();
             }
           }
