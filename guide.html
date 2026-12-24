@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>진행도별 영상 시청 가이드 | 명조: 워더링 웨이브</title>
+  <meta name="description" content="명조: 워더링 웨이브 게임 스토리 진행 상황에 맞춰 스포일러 없이 공식 영상을 시청하는 가이드" />
+  <style>
+    :root {
+      --obsidian: #0a0b0e;
+      --carbon: #13151a;
+      --slate: #1c1f27;
+      --ivory: #f4f1ea;
+      --ivory-soft: #dcd6ca;
+      --ash: #9a9488;
+      --gold: #d6b162;
+      --gold-bright: #f2d99b;
+      --gold-deep: #8f7236;
+      --line-subtle: rgba(244, 241, 234, 0.09);
+      --line-gold: rgba(214, 177, 98, 0.32);
+      --line-gold-strong: rgba(242, 217, 155, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(ellipse 65% 40% at 50% -10%, rgba(214, 177, 98, 0.12), transparent 60%),
+        linear-gradient(180deg, #0b0c10 0%, #090a0d 100%);
+      color: var(--ivory);
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 11, 14, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line-gold);
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #1b1d24, #0d0e12);
+      border: 1px solid var(--line-gold-strong);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-emblem svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold-bright);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--line-gold);
+      background: rgba(214, 177, 98, 0.09);
+      color: var(--gold-bright);
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--ivory);
+      color: var(--obsidian);
+      border-color: var(--ivory);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #12100a;
+      border-color: var(--gold-bright);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      color: #12100a;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: var(--carbon);
+      border: 1px solid var(--line-gold);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--ash);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-pill button.active {
+      background: var(--ivory);
+      color: var(--obsidian);
+    }
+
+    main {
+      flex: 1;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 22px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .notice-panel {
+      background: linear-gradient(160deg, #161820 0%, #101217 70%, #181611 100%);
+      border: 1px solid var(--line-gold);
+      border-radius: 18px;
+      padding: 38px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .status-tag {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      background: rgba(214, 177, 98, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(214, 177, 98, 0.45);
+      text-transform: uppercase;
+    }
+
+    .notice-panel h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      color: var(--ivory);
+    }
+
+    .notice-panel p {
+      margin: 0;
+      max-width: 600px;
+      color: var(--ivory-soft);
+      font-size: 0.93rem;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .steps-preview {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 8px 0;
+      text-align: left;
+    }
+
+    @media (max-width: 720px) {
+      .steps-preview { grid-template-columns: 1fr; }
+    }
+
+    .step-card {
+      background: rgba(10, 11, 14, 0.6);
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .step-desc {
+      font-size: 0.8rem;
+      color: var(--ash);
+      line-height: 1.5;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.8 L14.4 9.6 L22.2 12 L14.4 14.4 L12 22.2 L9.6 14.4 L1.8 12 L9.6 9.6 Z" />
+          </svg>
+        </div>
+        <span class="brand-title" id="uiTitle">진행도별 영상 시청 가이드</span>
+      </div>
+
+      <div class="header-actions">
+        <a id="backPortalTop" class="btn" href="./index.html">← 대문으로</a>
+        <div class="lang-pill" role="group" aria-label="Language Selector">
+          <button type="button" data-lang="kr" class="active">KR</button>
+          <button type="button" data-lang="jp">JP</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice-panel">
+      <span class="status-tag" id="uiTag">SPOILER-FREE GUIDE // PREPARING</span>
+      <h1 id="uiHeading">진행도별 스포일러 방지 가이드 오픈 준비 중</h1>
+      <p id="uiDesc">
+        메인 스토리 장·막 진행 상황에 맞춰 스포일러 없이 공식 유튜브 영상을 순서대로 시청할 수 있는 가이드 페이지입니다. 곧 세부 시청 가이드라인이 반영될 예정입니다.
+      </p>
+
+      <div class="steps-preview" id="uiSteps"></div>
+
+      <div class="action-row">
+        <a id="btnBackPortal" class="btn btn-gold" href="./index.html">← 대문 사이트로 돌아가기</a>
+        <a id="btnGoArchive" class="btn" href="./archive.html">전체 영상 아카이브 먼저 보기 →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const GUIDE_I18N = {
+      kr: {
+        title: "진행도별 영상 시청 가이드",
+        backTop: "← 대문으로",
+        tag: "SPOILER-FREE GUIDE // PREPARING",
+        heading: "진행도별 스포일러 방지 가이드 오픈 준비 중",
+        desc: "메인 스토리 장·막 진행 상황에 맞춰 스포일러 없이 공식 유튜브 영상을 순서대로 시청할 수 있는 가이드 페이지입니다. 곧 세부 시청 가이드라인이 반영될 예정입니다.",
+        steps: [
+          ["STEP 01", "현재 진행도 선택", "플레이를 완료한 메인 스토리 장·막이나 지역을 선택합니다."],
+          ["STEP 02", "안전 구간 잠금 해제", "선택한 진행도까지 스포일러가 없는 공식 영상만 열립니다."],
+          ["STEP 03", "권장 순서대로 시청", "스토리 몰입감을 높여주는 가이드 순서에 따라 감상합니다."]
+        ],
+        btnPortal: "← 대문 사이트로 돌아가기",
+        btnArchive: "전체 영상 아카이브 먼저 보기 →"
+      },
+      jp: {
+        title: "進行度別 映像視聴ガイド",
+        backTop: "← トップへ",
+        tag: "SPOILER-FREE GUIDE // PREPARING",
+        heading: "進行度別ネタバレ防止ガイド 準備中",
+        desc: "メインストーリーの進行状況に合わせて、ネタバレなしで公式YouTube映像を順番に視聴できるガイドページです。まもなく詳細な視聴ガイドラインが公開されます。",
+        steps: [
+          ["STEP 01", "現在の進行度を選択", "クリア済みのメインストーリー章・幕を選択します。"],
+          ["STEP 02", "安全区間のみ解放", "選択した進行度までネタバレのない公式映像だけが表示されます。"],
+          ["STEP 03", "推奨順で視聴", "物語への没入感を高めるガイド順に沿って視聴します。"]
+        ],
+        btnPortal: "← ポータルトップへ戻る",
+        btnArchive: "全映像アーカイブを見る →"
+      },
+      en: {
+        title: "Story Progression Viewing Guide",
+        backTop: "← Portal",
+        tag: "SPOILER-FREE GUIDE // PREPARING",
+        heading: "Spoiler-Free Viewing Guide — Coming Soon",
+        desc: "This guide helps you watch official Wuthering Waves YouTube videos matched to your Main Quest progress without future spoilers. Detailed progression checkpoints will be live soon.",
+        steps: [
+          ["STEP 01", "Select Story Progress", "Pick the latest Main Quest chapter or act you have completed."],
+          ["STEP 02", "Unlock Safe Videos", "Only videos free of spoilers beyond your checkpoint are unlocked."],
+          ["STEP 03", "Watch in Curated Order", "Follow the recommended viewing sequence for maximum immersion."]
+        ],
+        btnPortal: "← Back to Portal",
+        btnArchive: "Browse Full Video Archive →"
+      }
+    };
+
+    function detectLang() {
+      try {
+        const q = new URLSearchParams(window.location.search).get("lang");
+        if (q && ["kr", "jp", "en"].includes(q.toLowerCase())) {
+          localStorage.setItem("wuwa_portal_lang", q.toLowerCase());
+          return q.toLowerCase();
+        }
+        const saved = localStorage.getItem("wuwa_portal_lang");
+        if (saved && ["kr", "jp", "en"].includes(saved)) return saved;
+      } catch (_) {}
+      return "kr";
+    }
+
+    let currentLang = detectLang();
+
+    function render() {
+      const t = GUIDE_I18N[currentLang];
+      document.documentElement.lang = currentLang === "kr" ? "ko" : currentLang === "jp" ? "ja" : "en";
+      document.querySelectorAll(".lang-pill button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+      document.getElementById("uiTitle").textContent = t.title;
+      const backTop = document.getElementById("backPortalTop");
+      backTop.textContent = t.backTop;
+      backTop.href = `./index.html?lang=${currentLang}`;
+
+      document.getElementById("uiTag").textContent = t.tag;
+      document.getElementById("uiHeading").textContent = t.heading;
+      document.getElementById("uiDesc").textContent = t.desc;
+      document.getElementById("uiSteps").innerHTML = t.steps.map(([num, title, desc]) => `
+        <div class="step-card">
+          <span class="step-num">${num}</span>
+          <strong class="step-title">${title}</strong>
+          <span class="step-desc">${desc}</span>
+        </div>
+      `).join("");
+
+      const pBtn = document.getElementById("btnBackPortal");
+      pBtn.textContent = t.btnPortal;
+      pBtn.href = `./index.html?lang=${currentLang}`;
+
+      const aBtn = document.getElementById("btnGoArchive");
+      aBtn.textContent = t.btnArchive;
+      aBtn.href = `./archive.html?lang=${currentLang}`;
+    }
+
+    document.querySelectorAll(".lang-pill button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        try { localStorage.setItem("wuwa_portal_lang", currentLang); } catch (_) {}
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

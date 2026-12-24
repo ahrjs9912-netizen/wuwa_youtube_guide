@@ -1,5 +1,5 @@
 // 명조: 워더링 웨이브 유튜브 아카이브 공식 데이터
-// admin.html에서 편집 후 GitHub 저장소에 덮어쓰기하세요.
+// admin.html에서 편집 후 'videos.js 저장 (배포용)'으로 덮어쓰기하세요.
 window.WUWA_ARCHIVE_DATA = [
   {
     "id": "kr-1",
@@ -945,14 +945,5 @@ window.WUWA_ARCHIVE_DATA = [
     "videoId": "oGec1z8wBKI",
     "title": "『명조:워더링 웨이브』선약 방송국 EP 2.8 ──치사 ｢개화」",
     "order": 105
-  },
-  {
-    "id": "jp-1797995454363-t6n5",
-    "lang": "jp",
-    "version": "pre",
-    "category": "character",
-    "videoId": "aTPJerdLI5o",
-    "title": "『鳴潮』キャラクターPV：光る朝",
-    "order": 1
   }
 ];
