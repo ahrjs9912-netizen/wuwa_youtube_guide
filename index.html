@@ -27,8 +27,6 @@
       --shadow-deep: 0 22px 54px rgba(0, 0, 0, 0.65);
 
       --content-max-width: 1140px;
-      --side-art-opacity: 0.50;
-      --side-art-max-width: 420px;
 
       /* 배경 유튜브 영상 가시성 & 암전 오버레이 조절 변수 */
       --video-bg-opacity: 0.54;         /* 배경 영상 자체 투명도 (0.2 ~ 1.0) */
@@ -69,34 +67,8 @@
     }
 
     .video-bg-wrap.yt-playing,
-    .video-bg-wrap.yt-fallback,
     .video-bg-wrap.ready {
       opacity: 1;
-    }
-
-    /* 로컬(file://) 또는 임베드 제한 시에만 표시되는 폴백 썸네일 (재생 중에는 완전히 숨김) */
-    .yt-poster-backdrop {
-      position: absolute;
-      inset: 0;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-size: cover;
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(1.04);
-      filter: blur(2px) contrast(1.03) saturate(0.95);
-      transition: opacity 0.6s ease, visibility 0s linear 0.6s;
-    }
-
-    .video-bg-wrap.yt-fallback:not(.yt-playing) .yt-poster-backdrop {
-      opacity: calc(var(--video-bg-opacity) * 0.65);
-      visibility: visible;
-      transition: opacity 0.6s ease, visibility 0s linear 0s;
-    }
-
-    .video-bg-wrap.yt-playing .yt-poster-backdrop {
-      opacity: 0 !important;
-      visibility: hidden !important;
     }
 
     /* 16:9 유튜브 IFrame을 모든 화면 비율(울트라와이드/모바일 포함)에 빈틈없이 꽉 채우는 커버 레이어 */
@@ -179,43 +151,6 @@
         linear-gradient(165deg, rgba(22, 24, 32, 0.80) 0%, rgba(15, 17, 22, 0.84) 70%, rgba(20, 22, 28, 0.86) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-    }
-
-    /* Fixed Side Illustrations (Portal) */
-    .side-art {
-      position: fixed;
-      top: 68px;
-      bottom: 0;
-      width: calc((100vw - var(--content-max-width)) / 2 + 30px);
-      max-width: var(--side-art-max-width);
-      pointer-events: none;
-      z-index: 1;
-      background-repeat: no-repeat;
-      background-size: contain;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-
-    .side-art.visible {
-      opacity: var(--side-art-opacity);
-    }
-
-    .side-art.left {
-      left: 0;
-      background-position: left bottom;
-      -webkit-mask-image: linear-gradient(to right, #000 65%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 65%, transparent 100%);
-    }
-
-    .side-art.right {
-      right: 0;
-      background-position: right bottom;
-      -webkit-mask-image: linear-gradient(to left, #000 65%, transparent 100%);
-      mask-image: linear-gradient(to left, #000 65%, transparent 100%);
-    }
-
-    @media (max-width: 1440px) {
-      .side-art { display: none; }
     }
 
     /* Top Navigation Bar */
@@ -999,7 +934,6 @@
 <body>
   <!-- 전체 화면 고정 배경 레이어 (공식 유튜브 영상 스트리밍 & 로컬 MP4 겸용) -->
   <div class="video-bg-wrap" id="videoBgWrap" aria-hidden="true">
-    <div class="yt-poster-backdrop" id="ytPosterBackdrop"></div>
     <div class="yt-bg-stage" id="ytBgStage">
       <div id="ytBgPlayer" class="yt-bg-frame"></div>
     </div>
@@ -1009,10 +943,6 @@
 
   <!-- 선택 사항: 유튜브 소리 대신 별도 MP3 음원을 덮어씌우고 싶을 때만 작동 -->
   <audio id="bgmAudio" loop preload="none"></audio>
-
-  <!-- 양옆 스크롤 고정 일러스트 (선택 사용: art/portal-left.png 또는 art/default-left.png) -->
-  <div class="side-art left" id="portalSideLeft" aria-hidden="true"></div>
-  <div class="side-art right" id="portalSideRight" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -1417,7 +1347,6 @@
 
     // DOM References
     const videoBgWrap = document.getElementById("videoBgWrap");
-    const ytPosterBackdrop = document.getElementById("ytPosterBackdrop");
     const bgVideo = document.getElementById("bgVideo");
     const bgmAudio = document.getElementById("bgmAudio");
     const soundPill = document.getElementById("soundPill");
@@ -1443,30 +1372,6 @@
       if (!Number.isNaN(op) && op >= 0.1 && op <= 1) {
         document.documentElement.style.setProperty("--video-bg-opacity", String(op));
       }
-    }
-
-    function setYouTubePosterBackdrop(videoId) {
-      if (!videoId) return;
-      const maxRes = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
-      const hqRes = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-      const probe = new Image();
-      probe.onload = () => {
-        // 유튜브에서 maxresdefault가 없으면 120x90 플레이스홀더 이미지를 반환함
-        const chosen = probe.naturalWidth > 200 ? maxRes : hqRes;
-        ytPosterBackdrop.style.backgroundImage = `url("${chosen}")`;
-        if (window.location.protocol === "file:") {
-          document.body.classList.add("has-video-bg");
-          videoBgWrap.classList.add("yt-fallback");
-        }
-      };
-      probe.onerror = () => {
-        ytPosterBackdrop.style.backgroundImage = `url("${hqRes}")`;
-        if (window.location.protocol === "file:") {
-          document.body.classList.add("has-video-bg");
-          videoBgWrap.classList.add("yt-fallback");
-        }
-      };
-      probe.src = maxRes;
     }
 
     function hasPlayableSound() {
@@ -1728,7 +1633,6 @@
       mediaState.mode = "youtube";
       mediaState.activeYtId = videoId;
       mediaState.ytErrorCode = null;
-      setYouTubePosterBackdrop(videoId);
       updateMediaControlsUI();
 
       function createPlayer() {
@@ -1776,7 +1680,6 @@
                 mediaState.ytErrorCode = null;
                 state.videoPaused = false;
                 document.body.classList.add("has-video-bg");
-                videoBgWrap.classList.remove("yt-fallback");
                 setTimeout(() => {
                   videoBgWrap.classList.add("yt-playing");
                 }, 260);
@@ -1791,9 +1694,8 @@
             },
             onError: (ev) => {
               mediaState.ytErrorCode = ev.data || 150;
-              document.body.classList.add("has-video-bg");
+              document.body.classList.remove("has-video-bg");
               videoBgWrap.classList.remove("yt-playing");
-              videoBgWrap.classList.add("yt-fallback");
               updateMediaControlsUI();
             }
           }
@@ -1824,7 +1726,6 @@
 
       mediaState.activeYtId = nextId;
       mediaState.ytErrorCode = null;
-      setYouTubePosterBackdrop(nextId);
 
       if (mediaState.ytPlayer && mediaState.ytReady) {
         const startSec = Math.max(0, Number(PORTAL_MEDIA_CONFIG.startSeconds) || 0);
@@ -2014,36 +1915,6 @@
       s.onload = finishBoot;
       s.onerror = finishBoot;
       document.head.appendChild(s);
-    })();
-
-    // Optional: Probe fixed side illustrations (art/portal-*.png -> art/default-*.png -> bg-*.png)
-    (function initPortalSideArt() {
-      function setupSide(side, elId) {
-        const el = document.getElementById(elId);
-        if (!el) return;
-        const candidates = [
-          `./art/portal-${side}.png`,
-          `./art/default-${side}.png`,
-          `./bg-${side}.png`
-        ];
-        (async () => {
-          for (const url of candidates) {
-            const ok = await new Promise(res => {
-              const img = new Image();
-              img.onload = () => res(true);
-              img.onerror = () => res(false);
-              img.src = url;
-            });
-            if (ok) {
-              el.style.backgroundImage = `url("${url}")`;
-              el.classList.add("visible");
-              return;
-            }
-          }
-        })();
-      }
-      setupSide("left", "portalSideLeft");
-      setupSide("right", "portalSideRight");
     })();
 
     renderPortal();
