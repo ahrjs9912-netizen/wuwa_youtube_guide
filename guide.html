@@ -4,21 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>진행도별 영상 시청 가이드 | 명조: 워더링 웨이브</title>
-  <meta name="description" content="명조: 워더링 웨이브 게임 스토리 진행 상황에 맞춰 스포일러 없이 공식 영상을 시청하는 가이드" />
+  <meta name="description" content="명조: 워더링 웨이브 조수 임무(메인 스토리) 장·막 진행도에 맞춰 스포일러 없이 공식 유튜브 영상을 시청하는 가이드" />
   <style>
     :root {
+      /* Rover (방랑자) Outfit Color Palette */
       --obsidian: #0a0b0e;
       --carbon: #13151a;
-      --slate: #1c1f27;
+      --slate: #1b1e26;
+      --slate-hover: #232733;
       --ivory: #f4f1ea;
       --ivory-soft: #dcd6ca;
       --ash: #9a9488;
       --gold: #d6b162;
       --gold-bright: #f2d99b;
       --gold-deep: #8f7236;
+      --emerald: #7fd4b2;
+
       --line-subtle: rgba(244, 241, 234, 0.09);
-      --line-gold: rgba(214, 177, 98, 0.32);
+      --line-gold: rgba(214, 177, 98, 0.30);
       --line-gold-strong: rgba(242, 217, 155, 0.65);
+      --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --content-max-width: 1240px;
+      --radius: 13px;
     }
 
     * { box-sizing: border-box; }
@@ -29,27 +36,39 @@
       min-height: 100vh;
       background-color: var(--obsidian);
       background-image:
-        radial-gradient(ellipse 65% 40% at 50% -10%, rgba(214, 177, 98, 0.12), transparent 60%),
-        linear-gradient(180deg, #0b0c10 0%, #090a0d 100%);
+        radial-gradient(ellipse 65% 40% at 15% -6%, rgba(244, 241, 234, 0.06), transparent 60%),
+        radial-gradient(ellipse 60% 42% at 88% 0%, rgba(214, 177, 98, 0.12), transparent 58%),
+        linear-gradient(180deg, #0b0c10 0%, #08090c 100%);
+      background-attachment: fixed;
       color: var(--ivory);
-      font-family: "Pretendard", "Noto Sans KR", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
       display: flex;
       flex-direction: column;
     }
 
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 11, 14, 0.9);
-      backdrop-filter: blur(16px);
+      background: rgba(10, 11, 14, 0.90);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line-gold);
     }
 
+    .topbar::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--ivory-soft) 18%, var(--gold) 50%, var(--ivory-soft) 82%, transparent 100%);
+      opacity: 0.35;
+    }
+
     .topbar-inner {
-      max-width: 1100px;
+      max-width: var(--content-max-width);
       margin: 0 auto;
-      padding: 14px 22px;
+      padding: 13px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -60,32 +79,51 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
     .brand-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: linear-gradient(145deg, #1b1d24, #0d0e12);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #1b1d24 0%, #0d0e12 100%);
       border: 1px solid var(--line-gold-strong);
       display: grid;
       place-items: center;
+      box-shadow: 0 0 22px rgba(214, 177, 98, 0.16), inset 0 0 0 1px rgba(244, 241, 234, 0.08);
+      flex-shrink: 0;
     }
 
     .brand-emblem svg {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       fill: var(--gold-bright);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.17em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 600;
     }
 
     .header-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
@@ -95,33 +133,36 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       padding: 7px 13px;
       border-radius: 9px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid var(--line-gold);
-      background: rgba(214, 177, 98, 0.09);
-      color: var(--gold-bright);
+      border: 1px solid rgba(244, 241, 234, 0.15);
+      background: var(--carbon);
+      color: var(--ivory);
       transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
     .btn:hover {
+      border-color: var(--gold);
+      background: var(--slate);
+      color: var(--gold-bright);
+    }
+
+    .btn-portal {
+      border-color: var(--line-gold);
+      background: rgba(214, 177, 98, 0.08);
+      color: var(--gold-bright);
+    }
+
+    .btn-portal:hover {
       background: var(--ivory);
       color: var(--obsidian);
       border-color: var(--ivory);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #12100a;
-      border-color: var(--gold-bright);
-    }
-
-    .btn-gold:hover {
-      filter: brightness(1.06);
-      color: #12100a;
     }
 
     .lang-pill {
@@ -139,115 +180,901 @@
       color: var(--ash);
       padding: 5px 11px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
+      letter-spacing: 0.05em;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
+    .lang-pill button:hover { color: var(--ivory); }
     .lang-pill button.active {
       background: var(--ivory);
       color: var(--obsidian);
     }
 
+    /* Main Container */
     main {
       flex: 1;
-      max-width: 920px;
+      max-width: var(--content-max-width);
       width: 100%;
       margin: 0 auto;
-      padding: 48px 22px 64px;
+      padding: 24px 22px 72px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 24px;
     }
 
-    .notice-panel {
-      background: linear-gradient(160deg, #161820 0%, #101217 70%, #181611 100%);
+    /* Compass Status Hero */
+    .compass-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(130deg, #161820 0%, #0f1116 60%, #191712 100%);
       border: 1px solid var(--line-gold);
-      border-radius: 18px;
-      padding: 38px 32px;
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 860px) {
+      .compass-hero { grid-template-columns: 1fr; }
+    }
+
+    .compass-hero::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: 16%;
+      width: 2px;
+      height: 220%;
+      background: linear-gradient(180deg, transparent, var(--gold), var(--ivory), transparent);
+      transform: rotate(22deg);
+      opacity: 0.20;
+      pointer-events: none;
+    }
+
+    .compass-hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+    }
+
+    .compass-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1;
+    }
+
+    .compass-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .compass-breadcrumb {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.1vw, 1.42rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ivory);
+      word-break: keep-all;
+    }
+
+    .compass-breadcrumb .act-highlight {
+      color: var(--gold-bright);
+    }
+
+    .compass-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ivory-soft);
+      opacity: 0.88;
+      line-height: 1.5;
+    }
+
+    .compass-meters {
+      z-index: 1;
+      background: rgba(10, 11, 14, 0.62);
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--ash);
+      font-weight: 600;
+    }
+
+    .meter-head strong {
+      color: var(--ivory);
+      font-weight: 700;
+    }
+
+    .meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.09);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--ivory));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .meter-fill.watched {
+      background: linear-gradient(90deg, #4fa382, var(--emerald));
+    }
+
+    /* Step Section Panels */
+    .step-panel {
+      background: rgba(19, 21, 26, 0.78);
+      border: 1px solid var(--line-subtle);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #12100a;
+      text-transform: uppercase;
+    }
+
+    .step-pill.ivory {
+      background: var(--ivory);
+      color: var(--obsidian);
+    }
+
+    .step-heading {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .step-hint {
+      font-size: 0.79rem;
+      color: var(--ash);
+    }
+
+    /* STEP 01: Chapter Cards Grid */
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+    .chapter-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: linear-gradient(160deg, #15171e 0%, #0e1015 100%);
+      border: 1px solid rgba(244, 241, 234, 0.10);
+      border-radius: 12px;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chapter-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--ivory), var(--gold));
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-gold);
+    }
+
+    .chapter-card.active {
+      background:
+        radial-gradient(circle at 92% 12%, rgba(214, 177, 98, 0.18), transparent 55%),
+        linear-gradient(160deg, #1b1d25 0%, #12141a 100%);
+      border-color: var(--gold-bright);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 20px rgba(214, 177, 98, 0.14);
+    }
+
+    .chapter-card.active::before {
+      opacity: 1;
+    }
+
+    .chapter-card.future-dim {
+      opacity: 0.68;
+    }
+
+    .chapter-card.future-dim:hover {
+      opacity: 1;
+    }
+
+    .chap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chap-num {
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .chap-vid-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.07);
+      color: var(--ivory-soft);
+      border: 1px solid rgba(244, 241, 234, 0.12);
+    }
+
+    .chapter-card.active .chap-vid-count {
+      background: rgba(214, 177, 98, 0.18);
+      color: var(--gold-bright);
+      border-color: rgba(214, 177, 98, 0.42);
+    }
+
+    .chap-main-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ivory);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .chap-region {
+      font-size: 0.75rem;
+      color: var(--ash);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* STEP 02: Act Timeline Stepper */
+    .act-nav-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .act-nav-btns button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .act-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 10px;
+    }
+
+    .act-node {
+      position: relative;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: var(--obsidian);
+      border: 1px solid rgba(244, 241, 234, 0.09);
+      border-radius: 11px;
+      padding: 12px 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .act-node:hover {
+      border-color: var(--line-gold);
+      background: #12141b;
+    }
+
+    .act-node.cleared {
+      border-color: rgba(244, 241, 234, 0.17);
+      background: rgba(22, 25, 33, 0.72);
+    }
+
+    .act-node.selected {
+      background: linear-gradient(145deg, rgba(214, 177, 98, 0.20), rgba(20, 22, 29, 0.95));
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(214, 177, 98, 0.18);
+    }
+
+    .act-node.locked {
+      opacity: 0.52;
+      background: #090a0d;
+      border-style: dashed;
+    }
+
+    .act-node.locked:hover {
+      opacity: 0.88;
+    }
+
+    .act-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .act-badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .act-state-dot {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--ash);
+      flex-shrink: 0;
+    }
+
+    .act-node.cleared .act-state-dot {
+      background: var(--ivory);
+    }
+
+    .act-node.selected .act-state-dot {
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px var(--gold-bright);
+    }
+
+    .act-badge {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(244, 241, 234, 0.09);
+      color: var(--ivory-soft);
+    }
+
+    .act-node.selected .act-badge {
+      background: var(--gold-bright);
+      color: #12100a;
+    }
+
+    .act-count-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .act-lock-icon {
+      font-size: 0.72rem;
+      color: var(--ash);
+    }
+
+    .act-title-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    /* Feed Controls Toolbar */
+    .feed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(19, 21, 26, 0.82);
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+    }
+
+    .scope-switch {
+      display: inline-flex;
+      background: var(--obsidian);
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .scope-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ash);
+      font: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .scope-switch button:hover { color: var(--ivory); }
+    .scope-switch button.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #12100a;
+      font-weight: 800;
+    }
+
+    .feed-filters-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ash);
+      background: var(--obsidian);
+      border: 1px solid rgba(244, 241, 234, 0.10);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--ivory);
+      border-color: var(--line-gold);
+    }
+
+    .chip.active {
+      background: var(--ivory);
+      color: var(--obsidian);
+      border-color: var(--ivory);
+      font-weight: 800;
+    }
+
+    .watched-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      color: var(--ivory-soft);
+      cursor: pointer;
+      user-select: none;
+      padding-left: 6px;
+    }
+
+    .watched-toggle-label input {
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* Act Video Group Sections */
+    .act-video-section {
+      margin-bottom: 32px;
+    }
+
+    .act-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-subtle);
+      position: relative;
+    }
+
+    .act-section-head::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent);
+    }
+
+    .act-section-title {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .act-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(214, 177, 98, 0.6);
+    }
+
+    .act-section-chap {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .act-section-count {
+      font-size: 0.76rem;
+      color: var(--gold-bright);
+      background: rgba(214, 177, 98, 0.10);
+      border: 1px solid var(--line-gold);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Curated Guide Video Cards */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 1020px) {
+      .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+
+    .guide-card {
+      background: linear-gradient(180deg, #16181f 0%, #101217 100%);
+      border: 1px solid rgba(244, 241, 234, 0.10);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-gold-strong);
+      box-shadow: var(--shadow-card), 0 0 24px rgba(214, 177, 98, 0.12);
+    }
+
+    .guide-card.is-watched {
+      border-color: rgba(127, 212, 178, 0.28);
+      opacity: 0.76;
+    }
+
+    .guide-card.is-watched:hover {
+      opacity: 1;
+    }
+
+    .card-step-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 13px;
+      background: rgba(10, 11, 14, 0.75);
+      border-bottom: 1px solid rgba(244, 241, 234, 0.06);
+      font-size: 0.71rem;
+      font-weight: 800;
+    }
+
+    .watch-order-num {
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+
+    .timing-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: rgba(214, 177, 98, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(214, 177, 98, 0.34);
+    }
+
+    .timing-badge.before {
+      background: rgba(244, 241, 234, 0.12);
+      color: var(--ivory);
+      border-color: rgba(244, 241, 234, 0.28);
+    }
+
+    .timing-badge.ost {
+      background: rgba(127, 212, 178, 0.13);
+      color: var(--emerald);
+      border-color: rgba(127, 212, 178, 0.30);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #0c0d11;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .guide-card:hover .thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(10, 11, 14, 0.05) 35%, rgba(10, 11, 14, 0.72) 100%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .guide-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(10, 11, 14, 0.85);
+      border: 1.5px solid var(--gold-bright);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(214, 177, 98, 0.45);
+    }
+
+    .play-circle svg {
+      width: 17px;
+      height: 17px;
+      fill: var(--ivory);
+      margin-left: 2px;
+    }
+
+    .card-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.71rem;
+    }
+
+    .cat-tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .cat-tag.version   { background: rgba(214, 177, 98, 0.16); color: var(--gold-bright); border-color: rgba(214, 177, 98, 0.36); }
+    .cat-tag.character { background: rgba(244, 241, 234, 0.12); color: var(--ivory); border-color: rgba(244, 241, 234, 0.28); }
+    .cat-tag.ep        { background: rgba(195, 176, 138, 0.14); color: #e8d5b0; border-color: rgba(195, 176, 138, 0.32); }
+    .cat-tag.broadcast { background: rgba(154, 148, 136, 0.14); color: #d1cbc0; border-color: rgba(154, 148, 136, 0.28); }
+    .cat-tag.special   { background: rgba(168, 134, 72, 0.18); color: #e2c182; border-color: rgba(168, 134, 72, 0.38); }
+
+    .card-title {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      font-weight: 700;
+      word-break: break-word;
+      transition: color 0.16s ease;
+    }
+
+    .card-title:hover {
+      color: var(--gold-bright);
+    }
+
+    .guide-note {
+      margin: 0;
+      padding: 9px 11px;
+      border-left: 2px solid var(--gold);
+      background: rgba(214, 177, 98, 0.07);
+      border-radius: 0 7px 7px 0;
+      font-size: 0.8rem;
+      line-height: 1.52;
+      color: var(--ivory-soft);
+      word-break: keep-all;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid rgba(244, 241, 234, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .watch-check-btn {
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: rgba(244, 241, 234, 0.06);
+      border: 1px solid rgba(244, 241, 234, 0.15);
+      color: var(--ivory-soft);
+      transition: all 0.15s ease;
+    }
+
+    .watch-check-btn:hover {
+      border-color: var(--gold);
+      color: var(--ivory);
+    }
+
+    .watch-check-btn.done {
+      background: rgba(127, 212, 178, 0.16);
+      border-color: rgba(127, 212, 178, 0.45);
+      color: var(--emerald);
+    }
+
+    .yt-open-link {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .yt-open-link:hover {
+      color: var(--gold-bright);
+    }
+
+    /* Empty & Spoiler Shield Banners */
+    .empty-box {
+      background: linear-gradient(145deg, rgba(22, 24, 31, 0.85), rgba(13, 14, 18, 0.92));
+      border: 1px dashed var(--line-gold);
+      border-radius: 16px;
+      padding: 46px 24px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      gap: 12px;
     }
 
-    .status-tag {
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      background: rgba(214, 177, 98, 0.16);
-      color: var(--gold-bright);
-      border: 1px solid rgba(214, 177, 98, 0.45);
-      text-transform: uppercase;
-    }
-
-    .notice-panel h1 {
+    .empty-box h3 {
       margin: 0;
-      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      font-size: 1.08rem;
       color: var(--ivory);
     }
 
-    .notice-panel p {
+    .empty-box p {
       margin: 0;
-      max-width: 600px;
-      color: var(--ivory-soft);
-      font-size: 0.93rem;
-      line-height: 1.7;
+      max-width: 540px;
+      color: var(--ash);
+      font-size: 0.88rem;
+      line-height: 1.65;
       word-break: keep-all;
     }
 
-    .steps-preview {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin: 8px 0;
-      text-align: left;
-    }
-
-    @media (max-width: 720px) {
-      .steps-preview { grid-template-columns: 1fr; }
-    }
-
-    .step-card {
-      background: rgba(10, 11, 14, 0.6);
-      border: 1px solid var(--line-subtle);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .step-num {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-    }
-
-    .step-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ivory);
-    }
-
-    .step-desc {
-      font-size: 0.8rem;
-      color: var(--ash);
-      line-height: 1.5;
-    }
-
-    .action-row {
+    .shield-banner {
+      background: linear-gradient(90deg, rgba(214, 177, 98, 0.10), rgba(19, 21, 26, 0.9), rgba(214, 177, 98, 0.08));
+      border: 1px solid var(--line-gold);
+      border-radius: 13px;
+      padding: 15px 20px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--ivory-soft);
+    }
+
+    .shield-banner strong {
+      color: var(--gold-bright);
+    }
+
+    .site-footer {
+      max-width: var(--content-max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 22px 40px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 10px;
-      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--ash);
+    }
+
+    .site-footer a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -260,11 +1087,15 @@
             <path d="M12 1.8 L14.4 9.6 L22.2 12 L14.4 14.4 L12 22.2 L9.6 14.4 L1.8 12 L9.6 9.6 Z" />
           </svg>
         </div>
-        <span class="brand-title" id="uiTitle">진행도별 영상 시청 가이드</span>
+        <div class="brand-text">
+          <span class="brand-title" id="uiBrandTitle">명조: 워더링 웨이브 진행도별 시청 가이드</span>
+          <span class="brand-sub">ROVER CHRONICLE // SPOILER-FREE COMPASS</span>
+        </div>
       </div>
 
       <div class="header-actions">
-        <a id="backPortalTop" class="btn" href="./index.html">← 대문으로</a>
+        <a id="backPortalLink" class="btn btn-portal" href="./index.html">← 대문으로</a>
+        <a id="goArchiveLink" class="btn" href="./archive.html">전체 아카이브 →</a>
         <div class="lang-pill" role="group" aria-label="Language Selector">
           <button type="button" data-lang="kr" class="active">KR</button>
           <button type="button" data-lang="jp">JP</button>
@@ -275,69 +1106,345 @@
   </header>
 
   <main>
-    <section class="notice-panel">
-      <span class="status-tag" id="uiTag">SPOILER-FREE GUIDE // PREPARING</span>
-      <h1 id="uiHeading">진행도별 스포일러 방지 가이드 오픈 준비 중</h1>
-      <p id="uiDesc">
-        메인 스토리 장·막 진행 상황에 맞춰 스포일러 없이 공식 유튜브 영상을 순서대로 시청할 수 있는 가이드 페이지입니다. 곧 세부 시청 가이드라인이 반영될 예정입니다.
-      </p>
-
-      <div class="steps-preview" id="uiSteps"></div>
-
-      <div class="action-row">
-        <a id="btnBackPortal" class="btn btn-gold" href="./index.html">← 대문 사이트로 돌아가기</a>
-        <a id="btnGoArchive" class="btn" href="./archive.html">전체 영상 아카이브 먼저 보기 →</a>
+    <!-- Live Story Progress Compass Hero -->
+    <section class="compass-hero">
+      <div class="compass-info">
+        <span class="compass-kicker" id="uiCompassKicker">CURRENT STORY CHECKPOINT // 스포일러 방어막 가동 중</span>
+        <h1 class="compass-breadcrumb" id="uiCurrentBreadcrumb"></h1>
+        <p class="compass-sub" id="uiShieldStatus"></p>
+      </div>
+      <div class="compass-meters">
+        <div class="meter-row">
+          <div class="meter-head">
+            <span id="uiStoryMeterLabel">선택한 조수 임무 여정 위치</span>
+            <strong id="uiStoryMeterValue">1 / 48</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="uiStoryMeterFill"></div>
+          </div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-head">
+            <span id="uiWatchMeterLabel">현재 구간까지 안전 영상 시청률</span>
+            <strong id="uiWatchMeterValue">0 / 0</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill watched" id="uiWatchMeterFill"></div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- STEP 01: Chapter Selection -->
+    <section class="step-panel" aria-labelledby="uiStep1Heading">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-pill">STEP 01</span>
+          <h2 class="step-heading" id="uiStep1Heading">현재 플레이 중인 장(Chapter) 선택</h2>
+        </div>
+        <span class="step-hint" id="uiStep1Hint">가장 최근에 진입했거나 클리어한 메인 스토리 장을 먼저 선택하세요.</span>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <!-- STEP 02: Act Selection -->
+    <section class="step-panel" aria-labelledby="uiStep2Heading">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-pill ivory">STEP 02</span>
+          <h2 class="step-heading" id="uiStep2Heading">세부 막(Act) 진행도 선택</h2>
+          <span class="step-hint" id="uiStep2ChapBadge"></span>
+        </div>
+        <div class="act-nav-btns">
+          <button type="button" class="btn" id="prevActBtn">◀ 이전 구간</button>
+          <button type="button" class="btn" id="nextActBtn">다음 구간 ▶</button>
+        </div>
+      </div>
+      <div class="act-timeline" id="actTimeline"></div>
+    </section>
+
+    <!-- Viewing Mode & Category Filter Bar -->
+    <section class="feed-toolbar">
+      <div class="scope-switch" role="group" aria-label="Viewing Scope">
+        <button type="button" id="scopeCurrentBtn" class="active">선택한 막 권장 영상만 보기</button>
+        <button type="button" id="scopeCumulativeBtn">처음 ~ 현재 막까지 누적 안전 영상 보기</button>
+      </div>
+
+      <div class="feed-filters-right">
+        <div id="categoryChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        <label class="watched-toggle-label">
+          <input type="checkbox" id="hideWatchedToggle" />
+          <span id="uiHideWatchedText">시청 완료 숨기기</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Video Feed -->
+    <div id="guideContent"></div>
+
+    <!-- Spoiler Shield Footer Notice -->
+    <section class="shield-banner" id="spoilerShieldBanner"></section>
   </main>
 
+  <footer class="site-footer">
+    <span id="uiFooterNote">Wuthering Waves 팬 시청 가이드 — 모든 썸네일 및 제목은 공식 YouTube 영상으로 연결됩니다.</span>
+    <a id="uiOfficialChannel" href="https://www.youtube.com/@WW_KR_Official" target="_blank" rel="noopener noreferrer">
+      KR 공식 YouTube (@WW_KR_Official) ↗
+    </a>
+  </footer>
+
   <script>
-    const GUIDE_I18N = {
+    const PROGRESS_STORAGE_KEY = "wuwa_guide_checkpoint_v1";
+    const WATCHED_STORAGE_KEY = "wuwa_guide_watched_v1";
+
+    const CHANNELS = {
+      kr: { name: "@WW_KR_Official", url: "https://www.youtube.com/@WW_KR_Official" },
+      jp: { name: "@wutheringwaves3352", url: "https://www.youtube.com/@wutheringwaves3352" },
+      en: { name: "@WutheringWaves", url: "https://www.youtube.com/@WutheringWaves" }
+    };
+
+    // 위키 기준 조수 임무 전체 장·막 기본 트리 (프롤로그 ~ 제5장)
+    const DEFAULT_STORY_CHAPTERS = [
+      {
+        id: "prologue",
+        num: "PROLOGUE",
+        label: { kr: "프롤로그", jp: "序章", en: "Prologue" },
+        title: { kr: "「새로운 소리」", jp: "「とある漂泊する音の始まり」", en: "Utterance of Marvels" },
+        region: { kr: "황룡 · 금주 외곽", jp: "瑝瓏・今州郊外", en: "Huanglong · Jinzhou Outskirts" },
+        acts: [
+          { id: "pro-pre", badge: { kr: "진입 전", jp: "開始前", en: "Pre-Game" }, title: { kr: "플레이 시작 전 (사전 공개 영상)", jp: "プレイ開始前（事前公開映像）", en: "Before Starting (Pre-Launch PVs)" } },
+          { id: "pro-1", badge: { kr: "서막", jp: "序幕", en: "Prologue" }, title: { kr: "「새로운 소리」 (상 · 하)", jp: "「とある漂泊する音の始まり」", en: "Utterance of Marvels I & II" } }
+        ]
+      },
+      {
+        id: "ch1",
+        num: "CHAPTER I",
+        label: { kr: "제1장", jp: "第一章", en: "Chapter I" },
+        title: { kr: "「과거보다 더욱 빛나는 금주」", jp: "「今州の来訪者」", en: "Jinzhou Rising" },
+        region: { kr: "황룡 금주 · 검은 해안", jp: "瑝瓏 今州・黒海岸", en: "Huanglong · Black Shores" },
+        acts: [
+          { id: "ch1-act1", badge: { kr: "제1막", jp: "第一幕", en: "Act I" }, title: { kr: "「운명적인 첫 만남」", jp: "「惹かれ合う声」", en: "First Resonance" } },
+          { id: "ch1-act2", badge: { kr: "제2막", jp: "第二幕", en: "Act II" }, title: { kr: "「퇴각의 북소리」", jp: "「止め鐘を撞く行陣」", en: "Echoing Marche" } },
+          { id: "ch1-act3", badge: { kr: "제3막", jp: "第三幕", en: "Act III" }, title: { kr: "「첫 마주치는 잔성」", jp: "「凶星との遭遇」", en: "Ominous Star" } },
+          { id: "ch1-act4", badge: { kr: "제4막", jp: "第四幕", en: "Act IV" }, title: { kr: "「변정에서 울리는 칼날의 소리」", jp: "「庭に響く刃の音」", en: "Clashing Blades" } },
+          { id: "ch1-act5", badge: { kr: "제5막", jp: "第五幕", en: "Act V" }, title: { kr: "「곧 내리는 비」", jp: "「雨上がりの空」", en: "Rewinding Raindrops" } },
+          { id: "ch1-act6", badge: { kr: "제6막", jp: "第六幕", en: "Act VI" }, title: { kr: "「멀리 날아가는 군기」", jp: "「千里の猛陣」", en: "Grand Warstorm" } },
+          { id: "ch1-act7", badge: { kr: "제7막", jp: "第七幕", en: "Act VII" }, title: { kr: "「승소산에서 울렸던 경칩 소리」", jp: "「乗霄山の蟄居」", en: "Thaw of Eons" } },
+          { id: "ch1-act8", badge: { kr: "제8막", jp: "第八幕", en: "Act VIII" }, title: { kr: "「해안의 끝을 찾아서」", jp: "「岸の最果てまで」", en: "To the Shore's End" } }
+        ]
+      },
+      {
+        id: "ch2",
+        num: "CHAPTER II",
+        label: { kr: "제2장", jp: "第二章", en: "Chapter II" },
+        title: { kr: "「신이 침묵할지라도」", jp: "「神が黙したままだとしても」", en: "All Silent Souls Can Sing" },
+        region: { kr: "리나시타 · 일곱 언덕 · 호나미", jp: "リナシータ・セブン・ヒルズ・穂波", en: "Rinascita · Septimont · Honami" },
+        acts: [
+          { id: "ch2-pro", badge: { kr: "서막", jp: "序幕", en: "Prologue" }, title: { kr: "「망망대해를 누비는 작은 배처럼」", jp: "「大洋を渡る小舟の如く」", en: "Through the Sea Thou Break" } },
+          { id: "ch2-act1", badge: { kr: "제1막", jp: "第一幕", en: "Act I" }, title: { kr: "「늘 불어오는 신성한 바람」", jp: "「神聖なるそよ風は常に吹く」", en: "The Sacred Breeze So Often Breathes" } },
+          { id: "ch2-act2", badge: { kr: "제2막", jp: "第二幕", en: "Act II" }, title: { kr: "「밤과 낮, 모두 베일을 벗는다」", jp: "「昼も夜も、ベールを脱ぐ」", en: "Veils Off in Sun or Shadow" } },
+          { id: "ch2-act3", badge: { kr: "제3막", jp: "第三幕", en: "Act III" }, title: { kr: "「슬펐던 내가 지금은 노래를 부르기로 한다」", jp: "「昨日泣いていた私が、今日は歌う」", en: "What Yesterday Wept, Today Doth Sing" } },
+          { id: "ch2-side1", badge: { kr: "번외편", jp: "番外編", en: "Interlude" }, title: { kr: "「노인, 물고기와 바다」", jp: "「老人と魚と海」", en: "Old Man and the Whale" } },
+          { id: "ch2-act4", badge: { kr: "제4막", jp: "第四幕", en: "Act IV" }, title: { kr: "「성스러운 자, 거역하는 자, 죽음을 가져오는 자」", jp: "「聖女、逆らう者、死を告げる者」", en: "The Maiden, The Defier, The Death Crier" } },
+          { id: "ch2-act5", badge: { kr: "제5막", jp: "第五幕", en: "Act V" }, title: { kr: "「영광 속 그림자」", jp: "「栄光の中の影」", en: "Shadow of Glory" } },
+          { id: "ch2-act6", badge: { kr: "제6막", jp: "第六幕", en: "Act VI" }, title: { kr: "「불타는 마음」", jp: "「燃え上がる心」", en: "Flames of Heart" } },
+          { id: "ch2-act7", badge: { kr: "제7막", jp: "第七幕", en: "Act VII" }, title: { kr: "「비밀 정원에서 꿈을 좇아서」", jp: "「秘密の花園で夢を追って」", en: "Dreamcatchers in the Secret Gardens" } },
+          { id: "ch2-overture", badge: { kr: "조수의 서곡", jp: "潮汐の序曲", en: "Overture" }, title: { kr: "「녹슨 철, 검 그리고 뜨거운 태양」", jp: "「錆びた鉄、剣、そして太陽」", en: "Rust, Sword, and the Sun" } },
+          { id: "ch2-act8", badge: { kr: "제8막", jp: "第八幕", en: "Act VIII" }, title: { kr: "「나를 비추는 뜨거운 햇빛」", jp: "「灼熱の陽に照らされて」", en: "By Sun's Burning Hand" } },
+          { id: "ch2-act9", badge: { kr: "제9막", jp: "第九幕", en: "Act IX" }, title: { kr: "「달빛에 바치는 오늘 같은 밤」", jp: "「月光に捧げる今宵」", en: "By Moon's Fated Light" } },
+          { id: "ch2-act10", badge: { kr: "제10막", jp: "第十幕", en: "Act X" }, title: { kr: "「지나간 것은 언젠가 돌아올 테니」", jp: "「過ぎ去りしものはやがて還る」", en: "The Bygone Shall Always Return" } },
+          { id: "ch2-act11", badge: { kr: "제11막", jp: "第十一幕", en: "Act XI" }, title: { kr: "「어두운 물결이 드리울 새벽」", jp: "「暗い潮が落とす夜明け」", en: "Dawn Breaks on Dark Tides" } },
+          { id: "ch2-segue1", badge: { kr: "이어진 조수", jp: "幕間", en: "Segue" }, title: { kr: "「홀로 타향에서 나그네 되었네」", jp: "「異郷に独り在りて異客となる」", en: "A Stranger in a Strange Land" } },
+          { id: "ch2-act12", badge: { kr: "제12막", jp: "第十二幕", en: "Act XII" }, title: { kr: "「새벽빛이 황야에 멈추자」", jp: "「荒野に留まる夜明けの光」", en: "Stagnant Dawn on Wastelands" } },
+          { id: "ch2-epi", badge: { kr: "에필로그", jp: "エピローグ", en: "Epilogue" }, title: { kr: "「눈 속에 흐르는 별빛」", jp: "「瞳に流れる星の光」", en: "Flowing Starlight in the Iris" } }
+        ]
+      },
+      {
+        id: "ch3",
+        num: "CHAPTER III",
+        label: { kr: "제3장", jp: "第三章", en: "Chapter III" },
+        title: { kr: "「곧 반짝일 별에게」", jp: "「まだ灯らぬ星へ」", en: "To the Yet Unshining Star" },
+        region: { kr: "로야 빙원 · 라하이 로이", jp: "ロイア氷原・ラハイロイ", en: "Roya Frostlands · Lahai-Roi" },
+        acts: [
+          { id: "ch3-pro", badge: { kr: "서막", jp: "序幕", en: "Prologue" }, title: { kr: "「알 수 없는 예감」", jp: "「未知の予感」", en: "When the Unknown Thrums" } },
+          { id: "ch3-act1", badge: { kr: "제1막", jp: "第一幕", en: "Act I" }, title: { kr: "「빙원 아래의 별빛 · 스타토치」", jp: "「氷原の下に灯るトーチ」", en: "What Burns Beneath Frostlands" } },
+          { id: "ch3-act2", badge: { kr: "제2막", jp: "第二幕", en: "Act II" }, title: { kr: "「두 번째 해돋이를 맞이하며」", jp: "「二度目の日の出を迎えて」", en: "Ode to the Second Sunrise" } },
+          { id: "ch3-act3", badge: { kr: "제3막", jp: "第三幕", en: "Act III" }, title: { kr: "「먼 길을 떠나는 별」", jp: "「遠き旅路へ発つ星」", en: "The Star That Voyages Far" } },
+          { id: "ch3-segue1", badge: { kr: "이어진 조수", jp: "幕間", en: "Segue" }, title: { kr: "「햇살이 머무는 곳」", jp: "「陽光の留まる場所」", en: "All That Sunlight Touches" } },
+          { id: "ch3-act4", badge: { kr: "제4막", jp: "第四幕", en: "Act IV" }, title: { kr: "「그림자 아래 떨어지지 않는 황금」", jp: "「影の下に落ちぬ黄金」", en: "Gold Suspended in the Shadows" } },
+          { id: "ch3-segue2", badge: { kr: "이어진 조수", jp: "幕間", en: "Segue" }, title: { kr: "「어두운 면 · 뒤틀린 토끼의 그림자」", jp: "「暗面・歪んだ兎の影」", en: "Rabbit Reflected in Shades" } },
+          { id: "ch3-epi1", badge: { kr: "에필로그", jp: "幕間", en: "Segue" }, title: { kr: "「방울에 맺힌 소원」", jp: "「鈴の音に祈って」", en: "Wishes in the Bell" } },
+          { id: "ch3-act5", badge: { kr: "제5막", jp: "第五幕", en: "Act V" }, title: { kr: "「어젯밤의 뭇별들」", jp: "「昨夜を照らす星々」", en: "Starlights from Yesterdays" } },
+          { id: "ch3-epi2", badge: { kr: "에필로그", jp: "幕間", en: "Segue" }, title: { kr: "「녹아내린 밤하늘 아래」", jp: "「溶けゆく夜空の下で」", en: "Beneath a Melting Night Sky" } },
+          { id: "ch3-side1", badge: { kr: "외전", jp: "外伝", en: "Side Story" }, title: { kr: "「엣지 드림」", jp: "「エッジ・ドリーム」", en: "At Dream's Edge" } },
+          { id: "ch3-epi3", badge: { kr: "에필로그", jp: "エピローグ", en: "Epilogue" }, title: { kr: "「우리의 선택은 하늘」", jp: "「私たちの選択は空」", en: "We Choose the Sky" } }
+        ]
+      },
+      {
+        id: "ch4",
+        num: "CHAPTER IV",
+        label: { kr: "제4장", jp: "第四章", en: "Chapter IV" },
+        title: { kr: "「새로운 탄생, 심연에서 깨어나」", jp: "「新生なる作品は淵より」", en: "Rebirth From the Depths" },
+        region: { kr: "황룡 · 몽주 현방 지계", jp: "瑝瓏・夢州玄方地界", en: "Huanglong · Mengzhou" },
+        acts: [
+          { id: "ch4-act1", badge: { kr: "제1막", jp: "第一幕", en: "Act I" }, title: { kr: "「산비가 내리기 전, 누각을 채운 거센 바람」", jp: "「山雨来たらんと欲して風楼に満つ」", en: "The Wind Before the Storm" } },
+          { id: "ch4-act2", badge: { kr: "제2막", jp: "第二幕", en: "Act II" }, title: { kr: "「골짜기를 뒤흔든 현령, 잠잠해진 물결」", jp: "「荒波鎮めるは玄翎の声」", en: "Xuanling Sings, Storm Quelled" } },
+          { id: "ch4-epi1", badge: { kr: "에필로그", jp: "幕間", en: "Segue" }, title: { kr: "「신비로운 선율의 서약, 아득히 이어진 인연」", jp: "「霊響の契り」", en: "The Chant of Unseen Ties" } },
+          { id: "ch4-act3", badge: { kr: "제3막", jp: "第三幕", en: "Act III" }, title: { kr: "「연운이 아득하니 심검이 우네」", jp: "「煙雲遥かに心剣は鳴る」", en: "Song of the Heart Sword" } },
+          { id: "ch4-epi2", badge: { kr: "에필로그", jp: "幕間", en: "Segue" }, title: { kr: "「떠도는 유람객, 사라지는 잔향」", jp: "「彷徨う遊子、消えゆく残響」", en: "The Nethermancer's Requiem" } },
+          { id: "ch4-act4", badge: { kr: "제4막", jp: "第四幕", en: "Act IV" }, title: { kr: "「몽주의 궤적, 마음이 그리는 대로」", jp: "「夢枢の有り様、心の描くままに」", en: "Simulacrum of the Heart" } },
+          { id: "ch4-act5", badge: { kr: "제5막", jp: "第五幕", en: "Act V" }, title: { kr: "「내일에 부치는 꽃다발」", jp: "「明日へ捧ぐ花束」", en: "A Bouquet for Tomorrow" } }
+        ]
+      },
+      {
+        id: "ch5",
+        num: "CHAPTER V",
+        label: { kr: "제5장", jp: "第五章", en: "Chapter V" },
+        title: { kr: "「노을빛에 다시 타오르는 지난날」", jp: "「永遠に灯る残り火」", en: "Embers of Yesteryear Aflame" },
+        region: { kr: "신 연방 · 시에라 버팔로", jp: "ネオユニオン・シエラバッファロー", en: "New Federation · Sierra Buffalo" },
+        acts: [
+          { id: "ch5-pro", badge: { kr: "서막", jp: "序幕", en: "Prologue" }, title: { kr: "「모래바람 너머 들려오는 소란」", jp: "「砂塵の彼方に響く喧騒」", en: "The Ruckus Beyond the Dust" } },
+          { id: "ch5-act1", badge: { kr: "제1막", jp: "第一幕", en: "Act I" }, title: { kr: "「녹슨 뼈의 장송곡」", jp: "「朽骨のレクイエム」", en: "Rustbone's Plaint" } }
+        ]
+      }
+    ];
+
+    const I18N = {
       kr: {
-        title: "진행도별 영상 시청 가이드",
-        backTop: "← 대문으로",
-        tag: "SPOILER-FREE GUIDE // PREPARING",
-        heading: "진행도별 스포일러 방지 가이드 오픈 준비 중",
-        desc: "메인 스토리 장·막 진행 상황에 맞춰 스포일러 없이 공식 유튜브 영상을 순서대로 시청할 수 있는 가이드 페이지입니다. 곧 세부 시청 가이드라인이 반영될 예정입니다.",
-        steps: [
-          ["STEP 01", "현재 진행도 선택", "플레이를 완료한 메인 스토리 장·막이나 지역을 선택합니다."],
-          ["STEP 02", "안전 구간 잠금 해제", "선택한 진행도까지 스포일러가 없는 공식 영상만 열립니다."],
-          ["STEP 03", "권장 순서대로 시청", "스토리 몰입감을 높여주는 가이드 순서에 따라 감상합니다."]
-        ],
-        btnPortal: "← 대문 사이트로 돌아가기",
-        btnArchive: "전체 영상 아카이브 먼저 보기 →"
+        brandTitle: "명조: 워더링 웨이브 진행도별 시청 가이드",
+        backPortal: "← 대문으로",
+        goArchive: "전체 아카이브 →",
+        kicker: "CURRENT STORY CHECKPOINT // 스포일러 방어막 가동 중",
+        shieldDesc: (unlocked, total) => `전체 ${total}개 스토리 구간 중 ${unlocked}번째 구간까지 잠금 해제됨 · 이후 스토리 영상은 스포일러 방지를 위해 자동 차단됩니다.`,
+        storyMeter: "선택한 조수 임무 여정 위치",
+        watchMeter: "현재 구간까지 안전 영상 시청률",
+        step1Heading: "현재 플레이 중인 장(Chapter) 선택",
+        step1Hint: "가장 최근에 진입했거나 클리어한 메인 스토리 장을 먼저 선택하세요.",
+        step2Heading: "세부 막(Act) 진행도 선택",
+        prevAct: "◀ 이전 구간",
+        nextAct: "다음 구간 ▶",
+        scopeCurrent: "선택한 막 권장 영상만 보기",
+        scopeCumulative: "처음 ~ 현재 막까지 누적 안전 영상 보기",
+        hideWatched: "시청 완료 숨기기",
+        unit: "편",
+        actCount: (n) => `${n}개 구간`,
+        categories: {
+          all: "전체",
+          version: "버전 트레일러",
+          character: "캐릭터 PV",
+          ep: "EP · 음원",
+          broadcast: "선약 방송국",
+          special: "애니 · 특별영상"
+        },
+        timings: {
+          after: "클리어 직후 권장",
+          before: "진입 전 권장",
+          ost: "스토리 여운 / OST",
+          extra: "연관 공명자 서사"
+        },
+        watchDone: "✓ 시청 완료",
+        watchMark: "시청 체크",
+        openYt: "YouTube 보기 ↗",
+        emptyActTitle: "이 구간에 배정된 가이드 영상이 아직 없습니다",
+        emptyActDesc: "상단 스위치에서 [처음 ~ 현재 막까지 누적 안전 영상 보기]로 전환하거나, 다른 장·막 구간을 선택해 확인해 보세요.",
+        shieldFooter: (actName, lockedActs, lockedVids) =>
+          lockedActs > 0
+            ? `🔒 <strong>${actName}</strong> 이후의 스토리 구간(<strong>${lockedActs}개 구간</strong> · 등록 영상 <strong>${lockedVids}편</strong>)은 스포일러 방지를 위해 숨겨져 있습니다.`
+            : `✨ 현재 공개된 최신 조수 임무 구간까지 모두 잠금 해제되었습니다.`,
+        footerNote: "Wuthering Waves 팬 시청 가이드 — 썸네일 또는 제목 클릭 시 공식 YouTube 영상으로 이동합니다.",
+        officialLabel: "KR 공식 YouTube"
       },
       jp: {
-        title: "進行度別 映像視聴ガイド",
-        backTop: "← トップへ",
-        tag: "SPOILER-FREE GUIDE // PREPARING",
-        heading: "進行度別ネタバレ防止ガイド 準備中",
-        desc: "メインストーリーの進行状況に合わせて、ネタバレなしで公式YouTube映像を順番に視聴できるガイドページです。まもなく詳細な視聴ガイドラインが公開されます。",
-        steps: [
-          ["STEP 01", "現在の進行度を選択", "クリア済みのメインストーリー章・幕を選択します。"],
-          ["STEP 02", "安全区間のみ解放", "選択した進行度までネタバレのない公式映像だけが表示されます。"],
-          ["STEP 03", "推奨順で視聴", "物語への没入感を高めるガイド順に沿って視聴します。"]
-        ],
-        btnPortal: "← ポータルトップへ戻る",
-        btnArchive: "全映像アーカイブを見る →"
+        brandTitle: "鳴潮 進行度別 映像視聴ガイド",
+        backPortal: "← トップへ",
+        goArchive: "全アーカイブ →",
+        kicker: "CURRENT STORY CHECKPOINT // ネタバレ防止シールド稼働中",
+        shieldDesc: (unlocked, total) => `全${total}ストーリー区間のうち${unlocked}番目まで解放中 · 以降の映像はネタバレ防止のため非表示になります。`,
+        storyMeter: "現在の潮汐任務 進行位置",
+        watchMeter: "現在区間までの安全映像 視聴率",
+        step1Heading: "現在プレイ中の章(Chapter)を選択",
+        step1Hint: "現在進行中またはクリア済みのメインストーリーの章を選択してください。",
+        step2Heading: "詳細な幕(Act)を選択",
+        prevAct: "◀ 前の区間",
+        nextAct: "次の区間 ▶",
+        scopeCurrent: "選択した幕の推奨映像のみ",
+        scopeCumulative: "序章〜現在の幕までの累計安全映像",
+        hideWatched: "視聴済みを隠す",
+        unit: "件",
+        actCount: (n) => `${n}区間`,
+        categories: {
+          all: "すべて",
+          version: "Ver.トレーラー",
+          character: "キャラPV",
+          ep: "EP・楽曲",
+          broadcast: "先約放送局",
+          special: "アニメ・特別映像"
+        },
+        timings: {
+          after: "クリア直後推奨",
+          before: "開始前推奨",
+          ost: "余韻・OST",
+          extra: "関連共鳴者PV"
+        },
+        watchDone: "✓ 視聴済み",
+        watchMark: "視聴チェック",
+        openYt: "YouTubeで見る ↗",
+        emptyActTitle: "この区間に登録されたガイド映像はまだありません",
+        emptyActDesc: "上の切替ボタンで「序章〜現在の幕までの累計安全映像」を表示するか、別の区間を選択してください。",
+        shieldFooter: (actName, lockedActs, lockedVids) =>
+          lockedActs > 0
+            ? `🔒 <strong>${actName}</strong> 以降のストーリー区間（<strong>${lockedActs}区間</strong>・登録映像 <strong>${lockedVids}件</strong>）はネタバレ防止のため非表示です。`
+            : `✨ 最新の潮汐任務区間まですべて解放されています。`,
+        footerNote: "鳴潮 ファン視聴ガイド — サムネイルまたはタイトルをクリックすると公式YouTubeへ移動します。",
+        officialLabel: "JP 公式YouTube"
       },
       en: {
-        title: "Story Progression Viewing Guide",
-        backTop: "← Portal",
-        tag: "SPOILER-FREE GUIDE // PREPARING",
-        heading: "Spoiler-Free Viewing Guide — Coming Soon",
-        desc: "This guide helps you watch official Wuthering Waves YouTube videos matched to your Main Quest progress without future spoilers. Detailed progression checkpoints will be live soon.",
-        steps: [
-          ["STEP 01", "Select Story Progress", "Pick the latest Main Quest chapter or act you have completed."],
-          ["STEP 02", "Unlock Safe Videos", "Only videos free of spoilers beyond your checkpoint are unlocked."],
-          ["STEP 03", "Watch in Curated Order", "Follow the recommended viewing sequence for maximum immersion."]
-        ],
-        btnPortal: "← Back to Portal",
-        btnArchive: "Browse Full Video Archive →"
+        brandTitle: "Wuthering Waves Story Viewing Guide",
+        backPortal: "← Portal",
+        goArchive: "Full Archive →",
+        kicker: "CURRENT STORY CHECKPOINT // SPOILER SHIELD ACTIVE",
+        shieldDesc: (unlocked, total) => `Unlocked ${unlocked} of ${total} Main Quest checkpoints · Videos beyond this point are hidden to prevent spoilers.`,
+        storyMeter: "Main Quest Progression",
+        watchMeter: "Safe Videos Watched",
+        step1Heading: "Select Your Current Chapter",
+        step1Hint: "First, pick the Main Quest chapter you are currently playing or have most recently reached.",
+        step2Heading: "Select Your Current Act",
+        prevAct: "◀ Prev Act",
+        nextAct: "Next Act ▶",
+        scopeCurrent: "Current Act Videos Only",
+        scopeCumulative: "All Safe Videos Up to Current Act",
+        hideWatched: "Hide Watched",
+        unit: "",
+        actCount: (n) => `${n} Acts`,
+        categories: {
+          all: "All",
+          version: "Version Trailer",
+          character: "Resonator PV",
+          ep: "EP & Music",
+          broadcast: "Broadcast",
+          special: "Animation & Special"
+        },
+        timings: {
+          after: "After Clearing Act",
+          before: "Before Starting Act",
+          ost: "Afterglow & OST",
+          extra: "Resonator Lore"
+        },
+        watchDone: "✓ Watched",
+        watchMark: "Mark Watched",
+        openYt: "Watch on YouTube ↗",
+        emptyActTitle: "No guide videos assigned to this checkpoint yet",
+        emptyActDesc: "Switch to [All Safe Videos Up to Current Act] above or select another Act checkpoint.",
+        shieldFooter: (actName, lockedActs, lockedVids) =>
+          lockedActs > 0
+            ? `🔒 <strong>${lockedActs} future story checkpoints</strong> (<strong>${lockedVids} videos</strong>) after <strong>${actName}</strong> are hidden behind the spoiler shield.`
+            : `✨ All currently released Main Quest checkpoints are unlocked.`,
+        footerNote: "Wuthering Waves Fan Viewing Guide — Click any thumbnail or title to open the official YouTube video.",
+        officialLabel: "EN Official YouTube"
       }
     };
 
-    function detectLang() {
+    function detectInitialLang() {
       try {
         const q = new URLSearchParams(window.location.search).get("lang");
         if (q && ["kr", "jp", "en"].includes(q.toLowerCase())) {
@@ -350,48 +1457,436 @@
       return "kr";
     }
 
-    let currentLang = detectLang();
-
-    function render() {
-      const t = GUIDE_I18N[currentLang];
-      document.documentElement.lang = currentLang === "kr" ? "ko" : currentLang === "jp" ? "ja" : "en";
-      document.querySelectorAll(".lang-pill button").forEach(b => {
-        b.classList.toggle("active", b.dataset.lang === currentLang);
-      });
-      document.getElementById("uiTitle").textContent = t.title;
-      const backTop = document.getElementById("backPortalTop");
-      backTop.textContent = t.backTop;
-      backTop.href = `./index.html?lang=${currentLang}`;
-
-      document.getElementById("uiTag").textContent = t.tag;
-      document.getElementById("uiHeading").textContent = t.heading;
-      document.getElementById("uiDesc").textContent = t.desc;
-      document.getElementById("uiSteps").innerHTML = t.steps.map(([num, title, desc]) => `
-        <div class="step-card">
-          <span class="step-num">${num}</span>
-          <strong class="step-title">${title}</strong>
-          <span class="step-desc">${desc}</span>
-        </div>
-      `).join("");
-
-      const pBtn = document.getElementById("btnBackPortal");
-      pBtn.textContent = t.btnPortal;
-      pBtn.href = `./index.html?lang=${currentLang}`;
-
-      const aBtn = document.getElementById("btnGoArchive");
-      aBtn.textContent = t.btnArchive;
-      aBtn.href = `./archive.html?lang=${currentLang}`;
+    function loadSavedCheckpoint() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return null;
     }
 
+    function loadWatchedSet() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(WATCHED_STORAGE_KEY));
+        if (Array.isArray(raw)) return new Set(raw);
+      } catch (_) {}
+      return new Set();
+    }
+
+    const state = {
+      lang: detectInitialLang(),
+      chapters: [],
+      flatActs: [],
+      selectedChapterId: "prologue",
+      selectedActId: "pro-pre",
+      scope: "current", // "current" | "cumulative"
+      category: "all",
+      hideWatched: false,
+      watchedIds: loadWatchedSet(),
+      items: []
+    };
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function locText(obj, lang) {
+      if (!obj) return "";
+      if (typeof obj === "string") return obj;
+      return obj[lang] || obj.kr || obj.en || "";
+    }
+
+    function mergeStoryChapters(guidePayload) {
+      const chapters = JSON.parse(JSON.stringify(DEFAULT_STORY_CHAPTERS));
+      if (guidePayload && Array.isArray(guidePayload.customChapters)) {
+        for (const ch of guidePayload.customChapters) {
+          if (ch && ch.id && !chapters.some(c => c.id === ch.id)) {
+            chapters.push({
+              id: ch.id,
+              num: ch.num || "CHAPTER",
+              label: ch.label || { kr: ch.id },
+              title: ch.title || { kr: "" },
+              region: ch.region || { kr: "" },
+              acts: Array.isArray(ch.acts) ? ch.acts : []
+            });
+          }
+        }
+      }
+      if (guidePayload && guidePayload.customActs && typeof guidePayload.customActs === "object") {
+        for (const [chapId, extraActs] of Object.entries(guidePayload.customActs)) {
+          const target = chapters.find(c => c.id === chapId);
+          if (target && Array.isArray(extraActs)) {
+            for (const a of extraActs) {
+              if (a && a.id && !target.acts.some(x => x.id === a.id)) {
+                target.acts.push(a);
+              }
+            }
+          }
+        }
+      }
+
+      const flat = [];
+      chapters.forEach((ch, cIdx) => {
+        (ch.acts || []).forEach((act, aIdx) => {
+          flat.push({
+            globalIndex: flat.length,
+            chapterIndex: cIdx,
+            actIndex: aIdx,
+            chapterId: ch.id,
+            actId: act.id,
+            chapter: ch,
+            act: act
+          });
+        });
+      });
+
+      state.chapters = chapters;
+      state.flatActs = flat;
+    }
+
+    function saveCheckpoint() {
+      try {
+        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+          chapterId: state.selectedChapterId,
+          actId: state.selectedActId
+        }));
+      } catch (_) {}
+    }
+
+    function saveWatched() {
+      try {
+        localStorage.setItem(WATCHED_STORAGE_KEY, JSON.stringify([...state.watchedIds]));
+      } catch (_) {}
+    }
+
+    function selectChapter(chapterId) {
+      const ch = state.chapters.find(c => c.id === chapterId);
+      if (!ch || !ch.acts.length) return;
+      state.selectedChapterId = ch.id;
+      if (!ch.acts.some(a => a.id === state.selectedActId)) {
+        state.selectedActId = ch.acts[0].id;
+      }
+      saveCheckpoint();
+      render();
+    }
+
+    function selectAct(actId) {
+      const found = state.flatActs.find(x => x.actId === actId);
+      if (!found) return;
+      state.selectedChapterId = found.chapterId;
+      state.selectedActId = found.actId;
+      saveCheckpoint();
+      render();
+    }
+
+    function stepAct(delta) {
+      const cur = state.flatActs.find(x => x.actId === state.selectedActId);
+      if (!cur) return;
+      const next = state.flatActs[cur.globalIndex + delta];
+      if (next) selectAct(next.actId);
+    }
+
+    function render() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === "kr" ? "ko" : state.lang === "jp" ? "ja" : "en";
+
+      // Header & Links
+      document.getElementById("uiBrandTitle").textContent = t.brandTitle;
+      const backEl = document.getElementById("backPortalLink");
+      backEl.textContent = t.backPortal;
+      backEl.href = `./index.html?lang=${state.lang}`;
+      const archEl = document.getElementById("goArchiveLink");
+      archEl.textContent = t.goArchive;
+      archEl.href = `./archive.html?lang=${state.lang}`;
+
+      document.querySelectorAll(".lang-pill button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
+
+      const currentNode = state.flatActs.find(x => x.actId === state.selectedActId) || state.flatActs[0];
+      const totalActs = state.flatActs.length || 1;
+      const unlockedPos = currentNode ? currentNode.globalIndex + 1 : 1;
+
+      const langItems = state.items.filter(v => v.lang === state.lang);
+
+      // Count videos per chapter and per act
+      const countByAct = new Map();
+      const countByChap = new Map();
+      for (const v of langItems) {
+        countByAct.set(v.actId, (countByAct.get(v.actId) || 0) + 1);
+        countByChap.set(v.chapterId, (countByChap.get(v.chapterId) || 0) + 1);
+      }
+
+      // Safe unlocked videos up to currentNode
+      const unlockedActIds = new Set(
+        state.flatActs
+          .filter(x => x.globalIndex <= (currentNode ? currentNode.globalIndex : 0))
+          .map(x => x.actId)
+      );
+      const safeVideosAll = langItems.filter(v => unlockedActIds.has(v.actId));
+      const watchedSafeCount = safeVideosAll.filter(v => state.watchedIds.has(v.id)).length;
+      const lockedVideosCount = langItems.length - safeVideosAll.length;
+      const lockedActsCount = Math.max(0, totalActs - unlockedPos);
+
+      // Compass Hero
+      document.getElementById("uiCompassKicker").textContent = t.kicker;
+      if (currentNode) {
+        const cLabel = locText(currentNode.chapter.label, state.lang);
+        const cTitle = locText(currentNode.chapter.title, state.lang);
+        const aBadge = locText(currentNode.act.badge, state.lang);
+        const aTitle = locText(currentNode.act.title, state.lang);
+        document.getElementById("uiCurrentBreadcrumb").innerHTML =
+          `${escapeHtml(cLabel)} ${escapeHtml(cTitle)} <span style="color:var(--ash);font-weight:400;">▸</span> <span class="act-highlight">${escapeHtml(aBadge)} ${escapeHtml(aTitle)}</span>`;
+      }
+      document.getElementById("uiShieldStatus").textContent = t.shieldDesc(unlockedPos, totalActs);
+      document.getElementById("uiStoryMeterLabel").textContent = t.storyMeter;
+      document.getElementById("uiStoryMeterValue").textContent = `${unlockedPos} / ${totalActs}`;
+      document.getElementById("uiStoryMeterFill").style.width = `${Math.round((unlockedPos / totalActs) * 100)}%`;
+
+      document.getElementById("uiWatchMeterLabel").textContent = t.watchMeter;
+      document.getElementById("uiWatchMeterValue").textContent = `${watchedSafeCount} / ${safeVideosAll.length}${t.unit}`;
+      document.getElementById("uiWatchMeterFill").style.width =
+        safeVideosAll.length > 0 ? `${Math.round((watchedSafeCount / safeVideosAll.length) * 100)}%` : "0%";
+
+      // STEP 01: Chapters
+      document.getElementById("uiStep1Heading").textContent = t.step1Heading;
+      document.getElementById("uiStep1Hint").textContent = t.step1Hint;
+      const activeChapIdx = currentNode ? currentNode.chapterIndex : 0;
+
+      const chapGrid = document.getElementById("chapterGrid");
+      chapGrid.innerHTML = state.chapters.map((ch, idx) => {
+        const isActive = ch.id === state.selectedChapterId;
+        const isFuture = idx > activeChapIdx;
+        const vCount = countByChap.get(ch.id) || 0;
+        const countLabel = state.lang === "en" ? `${vCount} vids` : `${vCount}${t.unit}`;
+        return `
+          <button type="button" class="chapter-card ${isActive ? "active" : ""} ${isFuture ? "future-dim" : ""}" data-chap="${escapeHtml(ch.id)}">
+            <div class="chap-top">
+              <span class="chap-num">${escapeHtml(ch.num)}</span>
+              <span class="chap-vid-count">${escapeHtml(countLabel)}</span>
+            </div>
+            <div class="chap-main-title">${escapeHtml(locText(ch.label, state.lang))} ${escapeHtml(locText(ch.title, state.lang))}</div>
+            <div class="chap-region">
+              <span>${escapeHtml(locText(ch.region, state.lang))}</span>
+              <span>${escapeHtml(t.actCount(ch.acts.length))}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      chapGrid.querySelectorAll("[data-chap]").forEach(btn => {
+        btn.addEventListener("click", () => selectChapter(btn.dataset.chap));
+      });
+
+      // STEP 02: Acts of selected chapter
+      document.getElementById("uiStep2Heading").textContent = t.step2Heading;
+      const activeChapter = state.chapters.find(c => c.id === state.selectedChapterId) || state.chapters[0];
+      document.getElementById("uiStep2ChapBadge").textContent =
+        `— ${locText(activeChapter.label, state.lang)} ${locText(activeChapter.title, state.lang)}`;
+
+      const prevBtn = document.getElementById("prevActBtn");
+      const nextBtn = document.getElementById("nextActBtn");
+      prevBtn.textContent = t.prevAct;
+      nextBtn.textContent = t.nextAct;
+      prevBtn.disabled = !currentNode || currentNode.globalIndex <= 0;
+      nextBtn.disabled = !currentNode || currentNode.globalIndex >= totalActs - 1;
+
+      const actTimeline = document.getElementById("actTimeline");
+      const chapterNodes = state.flatActs.filter(x => x.chapterId === activeChapter.id);
+      actTimeline.innerHTML = chapterNodes.map(node => {
+        const isSelected = node.actId === state.selectedActId;
+        const isCleared = currentNode && node.globalIndex < currentNode.globalIndex;
+        const isLocked = currentNode && node.globalIndex > currentNode.globalIndex;
+        const cls = isSelected ? "selected" : isCleared ? "cleared" : "locked";
+        const vCount = countByAct.get(node.actId) || 0;
+        const rightIndicator = isLocked
+          ? `<span class="act-lock-icon">🔒</span>`
+          : (vCount > 0 ? `<span class="act-count-tag">${vCount}${t.unit}</span>` : `<span class="act-lock-icon">·</span>`);
+
+        return `
+          <button type="button" class="act-node ${cls}" data-act="${escapeHtml(node.actId)}">
+            <div class="act-node-top">
+              <span class="act-badge-wrap">
+                <span class="act-state-dot" aria-hidden="true"></span>
+                <span class="act-badge">${escapeHtml(locText(node.act.badge, state.lang))}</span>
+              </span>
+              ${rightIndicator}
+            </div>
+            <div class="act-title-text">${escapeHtml(locText(node.act.title, state.lang))}</div>
+          </button>
+        `;
+      }).join("");
+
+      actTimeline.querySelectorAll("[data-act]").forEach(btn => {
+        btn.addEventListener("click", () => selectAct(btn.dataset.act));
+      });
+
+      // Toolbar & Filters
+      const scopeCurBtn = document.getElementById("scopeCurrentBtn");
+      const scopeCumBtn = document.getElementById("scopeCumulativeBtn");
+      scopeCurBtn.textContent = t.scopeCurrent;
+      scopeCumBtn.textContent = t.scopeCumulative;
+      scopeCurBtn.classList.toggle("active", state.scope === "current");
+      scopeCumBtn.classList.toggle("active", state.scope === "cumulative");
+      document.getElementById("uiHideWatchedText").textContent = t.hideWatched;
+
+      const catKeys = ["all", "version", "character", "ep", "broadcast", "special"];
+      const catEl = document.getElementById("categoryChips");
+      catEl.innerHTML = catKeys.map(k =>
+        `<button type="button" class="chip ${state.category === k ? "active" : ""}" data-cat="${k}">${escapeHtml(t.categories[k])}</button>`
+      ).join("");
+      catEl.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => { state.category = b.dataset.cat; render(); });
+      });
+
+      // Build sections to display
+      const targetNodes = state.scope === "current"
+        ? (currentNode ? [currentNode] : [])
+        : state.flatActs.filter(x => x.globalIndex <= (currentNode ? currentNode.globalIndex : 0));
+
+      const sectionsHtml = [];
+      let globalWatchStep = 0;
+
+      for (const node of targetNodes) {
+        let actVids = langItems.filter(v => v.actId === node.actId);
+        if (state.category !== "all") actVids = actVids.filter(v => v.category === state.category);
+        if (state.hideWatched) actVids = actVids.filter(v => !state.watchedIds.has(v.id));
+        actVids.sort((a, b) => (a.order || 0) - (b.order || 0));
+
+        if (actVids.length === 0) continue;
+
+        const cardsHtml = actVids.map(v => {
+          globalWatchStep += 1;
+          const isDone = state.watchedIds.has(v.id);
+          const url = `https://youtu.be/${encodeURIComponent(v.videoId)}`;
+          const thumb = `https://img.youtube.com/vi/${encodeURIComponent(v.videoId)}/hqdefault.jpg`;
+          const catText = t.categories[v.category] || t.categories.special;
+          const timingKey = v.timing || "after";
+          const timingText = t.timings[timingKey] || t.timings.after;
+          const timingClass = timingKey === "before" ? "before" : timingKey === "ost" ? "ost" : "";
+
+          return `
+            <article class="guide-card ${isDone ? "is-watched" : ""}">
+              <div class="card-step-bar">
+                <span class="watch-order-num">WATCH ${String(globalWatchStep).padStart(2, "0")}</span>
+                <span class="timing-badge ${timingClass}">${escapeHtml(timingText)}</span>
+              </div>
+              <a class="thumb-wrap" href="${url}" target="_blank" rel="noopener noreferrer">
+                <img src="${thumb}" alt="${escapeHtml(v.title)}" loading="lazy" />
+                <div class="play-overlay">
+                  <div class="play-circle">
+                    <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                  </div>
+                </div>
+              </a>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="cat-tag ${escapeHtml(v.category || "special")}">${escapeHtml(catText)}</span>
+                  <span style="color:var(--ash);font-weight:600;">${escapeHtml(locText(node.act.badge, state.lang))}</span>
+                </div>
+                <a class="card-title" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
+                ${v.note ? `<p class="guide-note">${escapeHtml(v.note)}</p>` : ""}
+                <div class="card-footer">
+                  <button type="button" class="watch-check-btn ${isDone ? "done" : ""}" data-watch="${escapeHtml(v.id)}">
+                    ${escapeHtml(isDone ? t.watchDone : t.watchMark)}
+                  </button>
+                  <a class="yt-open-link" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.openYt)}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        sectionsHtml.push(`
+          <section class="act-video-section">
+            <div class="act-section-head">
+              <h3 class="act-section-title">
+                <span class="act-diamond" aria-hidden="true"></span>
+                <span class="act-section-chap">${escapeHtml(locText(node.chapter.label, state.lang))}</span>
+                <span>${escapeHtml(locText(node.act.badge, state.lang))} ${escapeHtml(locText(node.act.title, state.lang))}</span>
+              </h3>
+              <span class="act-section-count">${actVids.length}${t.unit}</span>
+            </div>
+            <div class="guide-grid">${cardsHtml}</div>
+          </section>
+        `);
+      }
+
+      const contentEl = document.getElementById("guideContent");
+      if (sectionsHtml.length === 0) {
+        contentEl.innerHTML = `
+          <div class="empty-box">
+            <h3>${escapeHtml(t.emptyActTitle)}</h3>
+            <p>${escapeHtml(t.emptyActDesc)}</p>
+          </div>
+        `;
+      } else {
+        contentEl.innerHTML = sectionsHtml.join("");
+      }
+
+      contentEl.querySelectorAll("[data-watch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.watch;
+          if (state.watchedIds.has(id)) state.watchedIds.delete(id);
+          else state.watchedIds.add(id);
+          saveWatched();
+          render();
+        });
+      });
+
+      // Spoiler Shield Banner
+      const curActLabel = currentNode
+        ? `${locText(currentNode.chapter.label, state.lang)} ${locText(currentNode.act.badge, state.lang)}`
+        : "";
+      document.getElementById("spoilerShieldBanner").innerHTML =
+        `<span>${t.shieldFooter(escapeHtml(curActLabel), lockedActsCount, lockedVideosCount)}</span>`;
+
+      // Footer
+      document.getElementById("uiFooterNote").textContent = t.footerNote;
+      const ch = CHANNELS[state.lang];
+      const chEl = document.getElementById("uiOfficialChannel");
+      chEl.href = ch.url;
+      chEl.textContent = `${t.officialLabel} (${ch.name}) ↗`;
+    }
+
+    // Event Listeners
     document.querySelectorAll(".lang-pill button").forEach(btn => {
       btn.addEventListener("click", () => {
-        currentLang = btn.dataset.lang;
-        try { localStorage.setItem("wuwa_portal_lang", currentLang); } catch (_) {}
+        state.lang = btn.dataset.lang;
+        try { localStorage.setItem("wuwa_portal_lang", state.lang); } catch (_) {}
         render();
       });
     });
 
-    render();
-  </script>
-</body>
-</html>
+    document.getElementById("prevActBtn").addEventListener("click", () => stepAct(-1));
+    document.getElementById("nextActBtn").addEventListener("click", () => stepAct(1));
+
+    document.getElementById("scopeCurrentBtn").addEventListener("click", () => {
+      state.scope = "current";
+      render();
+    });
+    document.getElementById("scopeCumulativeBtn").addEventListener("click", () => {
+      state.scope = "cumulative";
+      render();
+    });
+
+    document.getElementById("hideWatchedToggle").addEventListener("change", (e) => {
+      state.hideWatched = e.target.checked;
+      render();
+    });
+
+    function initGuide() {
+      const payload = (window.WUWA_GUIDE_DATA && typeof window.WUWA_GUIDE_DATA === "object")
+        ? window.WUWA_GUIDE_DATA
+        : { customChapters: [], customActs: {}, items: [] };
+
+      mergeStoryChapters(payload);
+
+      const rawItems = Array.isArray(payload.items) ? payload.items : [];
+      state.items = rawItems.map((v, idx) => ({
+        id: v.id || `g-${idx + 1}`,
+        lang: v.lang || "kr",
+        chapterId: v.chapterId || "prologue",
+        act
