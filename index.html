@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- GitHub Pages 등 웹 호스팅에서 유튜브 임베드(Error 153 방지) 정상 작동용 Referrer 정책 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>명조: 워더링 웨이브 영상 가이드 & 아카이브 | Wuthering Waves Portal</title>
   <meta name="description" content="명조: 워더링 웨이브 공식 유튜브 영상을 스토리 스포일러 없이 진행도에 맞춰 시청하거나, 전체 아카이브를 탐색할 수 있는 포털 사이트" />
   <style>
@@ -28,8 +30,8 @@
       --side-art-opacity: 0.50;
       --side-art-max-width: 420px;
 
-      /* 배경 영상 가시성 & 암전 오버레이 조절 변수 */
-      --video-bg-opacity: 0.52;         /* 배경 영상 자체 투명도 (0.2 ~ 1.0) */
+      /* 배경 유튜브 영상 가시성 & 암전 오버레이 조절 변수 */
+      --video-bg-opacity: 0.54;         /* 배경 영상 자체 투명도 (0.2 ~ 1.0) */
       --video-overlay-darkness: 0.56;   /* 영상 위 어두운 비네팅 농도 (0.2 ~ 0.85) */
     }
 
@@ -54,7 +56,7 @@
     }
 
     /* =====================================================================
-       Full-Screen Fixed Video Background Layer
+       Full-Screen Official YouTube & Local Video Background Layer
        ===================================================================== */
     .video-bg-wrap {
       position: fixed;
@@ -66,37 +68,92 @@
       transition: opacity 0.9s ease;
     }
 
+    .video-bg-wrap.poster-ready,
     .video-bg-wrap.ready {
       opacity: 1;
     }
 
+    /* 유튜브 로딩 전/로컬 환경 대기용 고화질 썸네일 배경 */
+    .yt-poster-backdrop {
+      position: absolute;
+      inset: 0;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      opacity: calc(var(--video-bg-opacity) * 0.72);
+      transform: scale(1.04);
+      filter: blur(2px) contrast(1.03) saturate(0.95);
+      transition: opacity 0.8s ease;
+    }
+
+    .video-bg-wrap.yt-playing .yt-poster-backdrop {
+      opacity: calc(var(--video-bg-opacity) * 0.35);
+    }
+
+    /* 16:9 유튜브 IFrame을 모든 화면 비율(울트라와이드/모바일 포함)에 빈틈없이 꽉 채우는 커버 레이어 */
+    .yt-bg-stage {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.0s ease;
+      pointer-events: none;
+    }
+
+    .video-bg-wrap.yt-playing .yt-bg-stage {
+      opacity: var(--video-bg-opacity);
+    }
+
+    .yt-bg-stage iframe,
+    .yt-bg-frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 56.25vw;       /* 16:9 비율 높이 */
+      min-height: 100vh;
+      min-width: 177.78vh;   /* 16:9 비율 너비 */
+      transform: translate(-50%, -50%) scale(1.12); /* 외곽 여백 및 초기 상단 타이틀 크롭 */
+      border: 0;
+      pointer-events: none;
+      filter: contrast(1.04) saturate(0.96);
+    }
+
+    /* 로컬 MP4 폴백 비디오 */
     .video-bg-media {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center center;
-      opacity: var(--video-bg-opacity);
+      opacity: 0;
       transform: scale(1.01);
       filter: contrast(1.04) saturate(0.96);
+      transition: opacity 0.9s ease;
     }
 
-    /* 방랑자 젯블랙 코트 톤 비네팅 오버레이 (영상 위 텍스트 가독성 유지) */
+    .video-bg-wrap.local-playing .video-bg-media {
+      opacity: var(--video-bg-opacity);
+    }
+
+    /* 방랑자 젯블랙 코트 톤 비네팅 오버레이 (영상 위 텍스트 가독성 보호) */
     .video-bg-overlay {
       position: absolute;
       inset: 0;
+      z-index: 2;
       background:
-        radial-gradient(circle at 50% 38%, rgba(10, 11, 14, 0.18) 0%, rgba(10, 11, 14, 0.76) 85%),
+        radial-gradient(circle at 50% 38%, rgba(10, 11, 14, 0.16) 0%, rgba(10, 11, 14, 0.78) 86%),
         linear-gradient(
           180deg,
-          rgba(10, 11, 14, 0.72) 0%,
-          rgba(10, 11, 14, var(--video-overlay-darkness)) 45%,
-          rgba(8, 9, 12, 0.86) 100%
+          rgba(10, 11, 14, 0.74) 0%,
+          rgba(10, 11, 14, var(--video-overlay-darkness)) 46%,
+          rgba(8, 9, 12, 0.88) 100%
         );
     }
 
     /* 영상 배경이 활성화되면 카드에 반투명 글래스 효과 적용 */
     body.has-video-bg .portal-hero {
-      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.78);
+      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.82);
     }
 
     body.has-video-bg .portal-card.guide-card {
@@ -316,7 +373,6 @@
       color: var(--gold-bright);
     }
 
-    /* 미디어 준비 완료 시 은은한 골드 포인트 점 */
     .sound-ready-dot {
       width: 6px;
       height: 6px;
@@ -349,7 +405,6 @@
       display: none;
     }
 
-    /* Equalizer Bars when Sound is ON */
     .eq-bars {
       display: none;
       align-items: flex-end;
@@ -589,7 +644,6 @@
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
-    /* Diagonal Rover coat tailoring line */
     .portal-card::after {
       content: "";
       position: absolute;
@@ -874,6 +928,13 @@
       color: var(--ash);
     }
 
+    .footer-right-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
     .footer-channel {
       color: var(--gold-bright);
       text-decoration: none;
@@ -884,22 +945,35 @@
       text-decoration: underline;
     }
 
+    .footer-bg-source {
+      color: var(--ivory-soft);
+      text-decoration: none;
+      opacity: 0.78;
+      font-size: 0.75rem;
+    }
+
+    .footer-bg-source:hover {
+      color: var(--gold-bright);
+      opacity: 1;
+      text-decoration: underline;
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
       z-index: 90;
-      max-width: 380px;
-      background: rgba(19, 21, 26, 0.94);
+      max-width: 400px;
+      background: rgba(19, 21, 26, 0.95);
       backdrop-filter: blur(12px);
       color: var(--ivory);
       border: 1px solid var(--gold);
       border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.83rem;
+      padding: 12px 16px;
+      font-size: 0.82rem;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.5;
       box-shadow: var(--shadow-deep);
       opacity: 0;
       transform: translateY(10px);
@@ -914,14 +988,18 @@
   </style>
 </head>
 <body>
-  <!-- 전체 화면 고정 배경 영상 레이어 (media/portal-bg.mp4 또는 .webm 자동 감지) -->
+  <!-- 전체 화면 고정 배경 레이어 (공식 유튜브 영상 스트리밍 & 로컬 MP4 겸용) -->
   <div class="video-bg-wrap" id="videoBgWrap" aria-hidden="true">
-    <video id="bgVideo" class="video-bg-media" autoplay loop muted playsinline preload="auto"></video>
+    <div class="yt-poster-backdrop" id="ytPosterBackdrop"></div>
+    <div class="yt-bg-stage" id="ytBgStage">
+      <div id="ytBgPlayer" class="yt-bg-frame"></div>
+    </div>
+    <video id="bgVideo" class="video-bg-media" loop muted playsinline preload="none"></video>
     <div class="video-bg-overlay"></div>
   </div>
 
-  <!-- 별도 배경 사운드(BGM) 오디오 요소 (media/portal-bgm.mp3 등 자동 감지) -->
-  <audio id="bgmAudio" loop preload="auto"></audio>
+  <!-- 선택 사항: 유튜브 소리 대신 별도 MP3 음원을 덮어씌우고 싶을 때만 작동 -->
+  <audio id="bgmAudio" loop preload="none"></audio>
 
   <!-- 양옆 스크롤 고정 일러스트 (선택 사용: art/portal-left.png 또는 art/default-left.png) -->
   <div class="side-art left" id="portalSideLeft" aria-hidden="true"></div>
@@ -942,7 +1020,7 @@
       </div>
 
       <div class="header-controls">
-        <!-- 배경 영상 일시정지 / 재생 버튼 (배경 영상 파일이 감지될 때만 자동 표시) -->
+        <!-- 배경 영상 일시정지 / 재생 버튼 -->
         <button type="button" class="motion-btn" id="videoToggleBtn" hidden aria-label="배경 영상 재생 전환">
           <svg id="videoToggleIcon" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="6" y="5" width="4" height="14" rx="1" />
@@ -951,7 +1029,7 @@
           <span id="videoToggleLabel">배경 정지</span>
         </button>
 
-        <!-- 사운드 ON/OFF 토글 + 볼륨 슬라이더 -->
+        <!-- 사운드 ON/OFF 토글 + 볼륨 슬라이더 (공식 유튜브 영상 자체 사운드 연동) -->
         <div class="sound-pill" id="soundPill">
           <button type="button" class="sound-toggle-btn" id="soundToggleBtn" aria-pressed="false">
             <svg class="icon-muted" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1037,7 +1115,7 @@
         </div>
       </a>
 
-      <!-- Destination 2: Full Official Video Archive (Existing Site) -->
+      <!-- Destination 2: Full Official YouTube Archive (Existing Site) -->
       <a class="portal-card archive-card" id="archiveLink" href="./archive.html?lang=kr">
         <div class="card-top">
           <span class="card-badge ivory" id="aBadge">FULL VIDEO ARCHIVE</span>
@@ -1075,42 +1153,56 @@
 
   <footer class="site-footer">
     <span id="uiFooterNote">Wuthering Waves Unofficial Fan Project — 모든 영상 링크는 공식 YouTube 채널로 연결됩니다.</span>
-    <a id="uiOfficialChannel" class="footer-channel" href="https://www.youtube.com/@WW_KR_Official" target="_blank" rel="noopener noreferrer">
-      공식 YouTube (@WW_KR_Official) ↗
-    </a>
+    <div class="footer-right-links">
+      <a id="uiBgVideoLink" class="footer-bg-source" href="https://youtu.be/iZOTfaUoMdQ" target="_blank" rel="noopener noreferrer" hidden>
+        배경 영상 원본 (YouTube) ↗
+      </a>
+      <a id="uiOfficialChannel" class="footer-channel" href="https://www.youtube.com/@WW_KR_Official" target="_blank" rel="noopener noreferrer">
+        공식 YouTube (@WW_KR_Official) ↗
+      </a>
+    </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     // =========================================================================
-    // 대문 사이트 배경 영상 & 사운드(BGM) 설정
-    // - media/ 폴더(또는 최상단 폴더)에 아래 파일명으로 넣으면 자동으로 인식해 재생합니다.
-    // - 별도 음원(portal-bgm.mp3 등)이 있으면 해당 음원을 우선 재생하고,
-    //   별도 음원이 없으면 배경 영상(portal-bg.mp4) 자체의 오디오 트랙을 재생합니다.
+    // 대문 사이트 공식 유튜브 배경 영상 & 사운드 설정
+    // - youtubeUrl 에 원하는 공식 유튜브 주소(youtu.be/... 또는 watch?v=...)만 넣으면
+    //   MP4 파일 다운로드/업로드 없이 공식 유튜브 영상과 사운드를 배경으로 바로 스트리밍합니다.
+    // - admin.html 상단의 [대문 배경 유튜브] 버튼에서도 코드 수정 없이 변경할 수 있습니다!
     // =========================================================================
     const PORTAL_MEDIA_CONFIG = {
-      videoCandidates: [
-        "./media/portal-bg.webm",
-        "./media/portal-bg.mp4",
-        "./portal-bg.webm",
-        "./portal-bg.mp4"
-      ],
-      posterCandidates: [
-        "./media/portal-poster.jpg",
-        "./media/portal-poster.png",
-        "./media/portal-poster.webp"
-      ],
-      bgmCandidates: [
-        "./media/portal-bgm.mp3",
-        "./media/portal-bgm.ogg",
-        "./media/portal-bgm.m4a",
-        "./bgm.mp3"
-      ],
-      useVideoAudioFallback: true,     // 별도 BGM 파일이 없을 때 배경 영상의 자체 소리를 사용할지 여부
-      defaultVolume: 0.40,             // 초기 기본 볼륨 (0.0 ~ 1.0)
-      pauseWhenTabHidden: true,        // 다른 브라우저 탭(예: 유튜브 새 탭)을 볼 때 사운드 자동 일시정지
-      autoSoundOnFirstClick: false     // true로 변경 시 화면 빈 곳 첫 클릭에 사운드 자동 켜짐
+      // 기본 공식 유튜브 배경 영상 (기본값: 플레이 시작 전 방랑자 PV '빛을 찾아서' - 스포일러 없음)
+      youtubeUrl: "https://youtu.be/iZOTfaUoMdQ",
+
+      // (선택) 언어 탭(KR/JP/EN) 전환 시 배경 유튜브 영상도 언어별 공식 영상으로 바꾸고 싶을 때 입력
+      // 비워두면("") 언어와 관계없이 위의 youtubeUrl 영상이 끊김 없이 유지됩니다.
+      youtubeByLang: {
+        kr: "",
+        jp: "",
+        en: ""
+      },
+
+      // (선택) 특정 하이라이트 구간만 무한 반복하고 싶을 때 초 단위로 지정 (0이면 처음부터 끝까지 반복)
+      // 예: 인트로 로고를 건너뛰려면 startSeconds: 4, 아웃트로 구독 화면 전에 끊으려면 endSeconds: 95
+      startSeconds: 0,
+      endSeconds: 0,
+
+      // 배경 영상 투명도 (0.20 ~ 0.95) 및 초기 기본 볼륨 (0.0 ~ 1.0)
+      videoOpacity: 0.54,
+      defaultVolume: 0.40,
+
+      // 다른 브라우저 탭(예: 유튜브 새 탭)을 열람하는 동안 대문 사운드 자동 일시정지
+      pauseWhenTabHidden: true,
+
+      // true로 바꾸면 상단 사운드 버튼 외에 화면 빈 곳 첫 클릭 시에도 사운드가 자동 켜짐
+      autoSoundOnFirstClick: false,
+
+      // (선택 폴백) 유튜브 링크를 비워두었을 때만 탐색할 로컬 영상/별도 BGM 후보
+      useSeparateBgmIfPresent: false,
+      bgmCandidates: ["./media/portal-bgm.mp3"],
+      localVideoCandidates: ["./media/portal-bg.webm", "./media/portal-bg.mp4"]
     };
 
     const CHANNELS = {
@@ -1129,7 +1221,10 @@
         soundOff: "사운드 OFF",
         videoPause: "배경 정지",
         videoPlay: "배경 재생",
-        noMediaToast: "media/ 폴더에 사운드(portal-bgm.mp3) 또는 배경 영상(portal-bg.mp4) 파일을 추가하면 재생됩니다.",
+        bgSourceLabel: "배경 영상 원본 ↗",
+        localFileToast: "내 PC 로컬 파일(file://)에서는 유튜브 보안 정책상 배경 임베드 재생이 제한될 수 있습니다. GitHub Pages에 업로드하면 영상과 사운드가 정상 재생됩니다.",
+        embedBlockedToast: "선택한 유튜브 영상은 채널 설정상 외부 사이트 임베드가 제한되어 있습니다. 다른 공식 PV/EP 링크로 변경해 주세요.",
+        noMediaToast: "배경으로 재생할 유튜브 링크 또는 미디어 파일이 설정되지 않았습니다.",
         gBadge: "SPOILER-FREE GUIDE",
         gPill: "스포일러 방지 · 추천",
         gTitle: "진행도별 영상 시청 가이드",
@@ -1168,7 +1263,10 @@
         soundOff: "サウンド OFF",
         videoPause: "背景停止",
         videoPlay: "背景再生",
-        noMediaToast: "media/ フォルダに音声(portal-bgm.mp3)または背景動画(portal-bg.mp4)を追加すると再生されます。",
+        bgSourceLabel: "背景映像 (YouTube) ↗",
+        localFileToast: "ローカルファイル(file://)環境ではYouTubeの仕様により埋め込み再生が制限される場合があります。GitHub Pagesへ公開すると正常に再生されます。",
+        embedBlockedToast: "このYouTube動画は外部サイトでの埋め込み再生が制限されています。別の公式動画URLに変更してください。",
+        noMediaToast: "背景用のYouTube URLが設定されていません。",
         gBadge: "SPOILER-FREE GUIDE",
         gPill: "ネタバレ防止 · おすすめ",
         gTitle: "進行度別 映像視聴ガイド",
@@ -1207,7 +1305,10 @@
         soundOff: "SOUND OFF",
         videoPause: "Pause BG",
         videoPlay: "Play BG",
-        noMediaToast: "Add portal-bgm.mp3 or portal-bg.mp4 inside the media/ folder to enable background playback.",
+        bgSourceLabel: "BG Video Source ↗",
+        localFileToast: "Opening via local file (file://) may restrict YouTube embeds due to YouTube security policy. Once deployed to GitHub Pages, video & audio play normally.",
+        embedBlockedToast: "This YouTube video has external embedding disabled. Please choose another official PV or EP link.",
+        noMediaToast: "No background YouTube URL or media file is configured.",
         gBadge: "SPOILER-FREE GUIDE",
         gPill: "Spoiler-Free · Recommended",
         gTitle: "Story Progression Viewing Guide",
@@ -1239,6 +1340,14 @@
       }
     };
 
+    function extractYouTubeId(input) {
+      const s = String(input || "").trim();
+      if (!s) return "";
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
     function detectInitialLang() {
       try {
         const q = new URLSearchParams(window.location.search).get("lang");
@@ -1269,12 +1378,17 @@
     };
 
     const mediaState = {
-      videoReady: false,
+      mode: null,          // "youtube" | "local" | null
+      activeYtId: "",
+      ytPlayer: null,
+      ytReady: false,
+      ytErrorCode: null,
+      ytLoopTimer: null,
+      localVideoReady: false,
       bgmReady: false,
-      soundSource: null, // "bgm" | "video" | null
       fadeTimer: null,
       wasSoundOnBeforeHide: false,
-      wasVideoPlayingBeforeHide: false
+      wasPlayingBeforeHide: false
     };
 
     function showToast(msg) {
@@ -1283,7 +1397,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 4000);
     }
 
     function escapeHtml(str) {
@@ -1292,11 +1406,10 @@
       }[c]));
     }
 
-    // =========================================================================
-    // Media & Sound Controller
-    // =========================================================================
-    const bgVideo = document.getElementById("bgVideo");
+    // DOM References
     const videoBgWrap = document.getElementById("videoBgWrap");
+    const ytPosterBackdrop = document.getElementById("ytPosterBackdrop");
+    const bgVideo = document.getElementById("bgVideo");
     const bgmAudio = document.getElementById("bgmAudio");
     const soundPill = document.getElementById("soundPill");
     const soundToggleBtn = document.getElementById("soundToggleBtn");
@@ -1305,80 +1418,164 @@
     const videoToggleBtn = document.getElementById("videoToggleBtn");
     const videoToggleIcon = document.getElementById("videoToggleIcon");
     const videoToggleLabel = document.getElementById("videoToggleLabel");
+    const uiBgVideoLink = document.getElementById("uiBgVideoLink");
 
     volumeSlider.value = String(Math.round(state.volume * 100));
 
-    function refreshSoundSource() {
-      if (mediaState.bgmReady) {
-        mediaState.soundSource = "bgm";
-      } else if (mediaState.videoReady && PORTAL_MEDIA_CONFIG.useVideoAudioFallback) {
-        mediaState.soundSource = "video";
-      } else {
-        mediaState.soundSource = null;
+    function resolveTargetYouTubeId(lang) {
+      const byLang = PORTAL_MEDIA_CONFIG.youtubeByLang || {};
+      const langSpecific = extractYouTubeId(byLang[lang]);
+      if (langSpecific) return langSpecific;
+      return extractYouTubeId(PORTAL_MEDIA_CONFIG.youtubeUrl);
+    }
+
+    function applyVideoOpacityVar() {
+      const op = Number(PORTAL_MEDIA_CONFIG.videoOpacity);
+      if (!Number.isNaN(op) && op >= 0.1 && op <= 1) {
+        document.documentElement.style.setProperty("--video-bg-opacity", String(op));
       }
-      soundPill.classList.toggle("media-ready", Boolean(mediaState.soundSource));
+    }
+
+    function setYouTubePosterBackdrop(videoId) {
+      if (!videoId) return;
+      const maxRes = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+      const hqRes = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+      const probe = new Image();
+      probe.onload = () => {
+        // 유튜브에서 maxresdefault가 없으면 120x90 플레이스홀더 이미지를 반환함
+        const chosen = probe.naturalWidth > 200 ? maxRes : hqRes;
+        ytPosterBackdrop.style.backgroundImage = `url("${chosen}")`;
+        document.body.classList.add("has-video-bg");
+        videoBgWrap.classList.add("poster-ready");
+      };
+      probe.onerror = () => {
+        ytPosterBackdrop.style.backgroundImage = `url("${hqRes}")`;
+        document.body.classList.add("has-video-bg");
+        videoBgWrap.classList.add("poster-ready");
+      };
+      probe.src = maxRes;
+    }
+
+    function hasPlayableSound() {
+      if (mediaState.bgmReady) return true;
+      if (mediaState.mode === "youtube" && mediaState.ytReady && !mediaState.ytErrorCode) return true;
+      if (mediaState.mode === "local" && mediaState.localVideoReady) return true;
+      return false;
     }
 
     function updateMediaControlsUI() {
       const t = PORTAL_I18N[state.lang];
       soundPill.classList.toggle("active", state.soundOn);
+      soundPill.classList.toggle("media-ready", hasPlayableSound());
       soundToggleBtn.setAttribute("aria-pressed", state.soundOn ? "true" : "false");
       soundBtnLabel.textContent = state.soundOn ? t.soundOn : t.soundOff;
 
-      if (mediaState.videoReady) {
-        videoToggleBtn.hidden = false;
+      const showMotionBtn =
+        (mediaState.mode === "youtube" && Boolean(mediaState.activeYtId)) ||
+        (mediaState.mode === "local" && mediaState.localVideoReady);
+
+      videoToggleBtn.hidden = !showMotionBtn;
+      if (showMotionBtn) {
         videoToggleLabel.textContent = state.videoPaused ? t.videoPlay : t.videoPause;
         videoToggleIcon.innerHTML = state.videoPaused
           ? '<polygon points="6,4 20,12 6,20" />'
           : '<rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" />';
       }
+
+      if (mediaState.activeYtId) {
+        uiBgVideoLink.hidden = false;
+        uiBgVideoLink.href = `https://youtu.be/${encodeURIComponent(mediaState.activeYtId)}`;
+        uiBgVideoLink.textContent = t.bgSourceLabel;
+      } else {
+        uiBgVideoLink.hidden = true;
+      }
     }
 
-    function fadeVolumeTo(mediaEl, targetVol) {
+    function fadeYouTubeVolumeTo(targetPercent) {
       clearInterval(mediaState.fadeTimer);
-      let current = Math.min(0.03, targetVol);
-      mediaEl.volume = current;
+      if (!mediaState.ytPlayer || typeof mediaState.ytPlayer.setVolume !== "function") return;
+      let cur = Math.min(4, targetPercent);
+      mediaState.ytPlayer.setVolume(cur);
+      const step = Math.max(2, Math.ceil(targetPercent / 14));
+      mediaState.fadeTimer = setInterval(() => {
+        cur = Math.min(targetPercent, cur + step);
+        try { mediaState.ytPlayer.setVolume(cur); } catch (_) {}
+        if (cur >= targetPercent) clearInterval(mediaState.fadeTimer);
+      }, 35);
+    }
+
+    function fadeHtmlMediaVolumeTo(el, targetVol) {
+      clearInterval(mediaState.fadeTimer);
+      let cur = Math.min(0.03, targetVol);
+      el.volume = cur;
       const step = Math.max(0.02, targetVol / 14);
       mediaState.fadeTimer = setInterval(() => {
-        current = Math.min(targetVol, current + step);
-        mediaEl.volume = current;
-        if (current >= targetVol) {
-          clearInterval(mediaState.fadeTimer);
-        }
+        cur = Math.min(targetVol, cur + step);
+        el.volume = cur;
+        if (cur >= targetVol) clearInterval(mediaState.fadeTimer);
       }, 35);
     }
 
     async function setSoundEnabled(enable) {
-      refreshSoundSource();
-      if (!mediaState.soundSource) {
-        state.soundOn = false;
-        updateMediaControlsUI();
-        if (enable) showToast(PORTAL_I18N[state.lang].noMediaToast);
-        return;
-      }
+      const t = PORTAL_I18N[state.lang];
 
       if (enable) {
+        // 에러 상태 안내 (로컬 file:// 더블클릭 실행 시 또는 임베드 차단 영상일 때)
+        if (mediaState.mode === "youtube" && mediaState.ytErrorCode && !mediaState.bgmReady) {
+          state.soundOn = false;
+          updateMediaControlsUI();
+          if (window.location.protocol === "file:") {
+            showToast(t.localFileToast);
+          } else if (mediaState.ytErrorCode === 101 || mediaState.ytErrorCode === 150) {
+            showToast(t.embedBlockedToast);
+          } else {
+            showToast(t.localFileToast);
+          }
+          return;
+        }
+
+        if (!hasPlayableSound()) {
+          if (window.location.protocol === "file:" && mediaState.mode === "youtube") {
+            showToast(t.localFileToast);
+          } else {
+            showToast(t.noMediaToast);
+          }
+          state.soundOn = false;
+          updateMediaControlsUI();
+          return;
+        }
+
         if (state.volume <= 0.01) {
-          state.volume = PORTAL_MEDIA_CONFIG.defaultVolume;
+          state.volume = PORTAL_MEDIA_CONFIG.defaultVolume || 0.4;
           volumeSlider.value = String(Math.round(state.volume * 100));
           try { localStorage.setItem("wuwa_portal_volume", String(state.volume)); } catch (_) {}
         }
 
         try {
-          if (mediaState.soundSource === "bgm") {
+          if (mediaState.bgmReady) {
+            if (mediaState.ytPlayer && mediaState.ytReady) mediaState.ytPlayer.mute();
             bgVideo.muted = true;
-            fadeVolumeTo(bgmAudio, state.volume);
+            fadeHtmlMediaVolumeTo(bgmAudio, state.volume);
             await bgmAudio.play();
-          } else if (mediaState.soundSource === "video") {
-            bgmAudio.pause();
+            state.soundOn = true;
+          } else if (mediaState.mode === "youtube" && mediaState.ytPlayer && mediaState.ytReady) {
+            if (state.videoPaused) {
+              state.videoPaused = false;
+              mediaState.ytPlayer.playVideo();
+            }
+            mediaState.ytPlayer.unMute();
+            fadeYouTubeVolumeTo(Math.round(state.volume * 100));
+            mediaState.ytPlayer.playVideo();
+            state.soundOn = true;
+          } else if (mediaState.mode === "local" && mediaState.localVideoReady) {
             if (bgVideo.paused) {
               state.videoPaused = false;
               await bgVideo.play();
             }
             bgVideo.muted = false;
-            fadeVolumeTo(bgVideo, state.volume);
+            fadeHtmlMediaVolumeTo(bgVideo, state.volume);
+            state.soundOn = true;
           }
-          state.soundOn = true;
         } catch (_) {
           state.soundOn = false;
         }
@@ -1386,6 +1583,9 @@
         clearInterval(mediaState.fadeTimer);
         bgmAudio.pause();
         bgVideo.muted = true;
+        if (mediaState.ytPlayer && mediaState.ytReady) {
+          try { mediaState.ytPlayer.mute(); } catch (_) {}
+        }
         state.soundOn = false;
       }
 
@@ -1397,157 +1597,321 @@
     });
 
     volumeSlider.addEventListener("input", () => {
-      const nextVol = Math.max(0, Math.min(1, Number(volumeSlider.value) / 100));
+      const pct = Math.max(0, Math.min(100, Number(volumeSlider.value)));
+      const nextVol = pct / 100;
       state.volume = nextVol;
       try { localStorage.setItem("wuwa_portal_volume", String(nextVol)); } catch (_) {}
 
       clearInterval(mediaState.fadeTimer);
       bgmAudio.volume = nextVol;
       bgVideo.volume = nextVol;
+      if (mediaState.ytPlayer && mediaState.ytReady) {
+        try { mediaState.ytPlayer.setVolume(pct); } catch (_) {}
+      }
 
-      if (nextVol === 0 && state.soundOn) {
+      if (pct === 0 && state.soundOn) {
         setSoundEnabled(false);
-      } else if (nextVol > 0 && !state.soundOn && mediaState.soundSource) {
+      } else if (pct > 0 && !state.soundOn && hasPlayableSound()) {
         setSoundEnabled(true);
       }
     });
 
     videoToggleBtn.addEventListener("click", () => {
-      if (!mediaState.videoReady) return;
-      if (bgVideo.paused) {
-        bgVideo.play().catch(() => {});
-        state.videoPaused = false;
-      } else {
-        bgVideo.pause();
-        state.videoPaused = true;
-        if (state.soundOn && mediaState.soundSource === "video") {
-          setSoundEnabled(false);
+      const t = PORTAL_I18N[state.lang];
+      if (mediaState.mode === "youtube") {
+        if (!mediaState.ytReady || mediaState.ytErrorCode) {
+          if (window.location.protocol === "file:") showToast(t.localFileToast);
+          return;
+        }
+        if (state.videoPaused) {
+          state.videoPaused = false;
+          mediaState.ytPlayer.playVideo();
+        } else {
+          state.videoPaused = true;
+          mediaState.ytPlayer.pauseVideo();
+          if (state.soundOn && !mediaState.bgmReady) {
+            setSoundEnabled(false);
+          }
+        }
+      } else if (mediaState.mode === "local" && mediaState.localVideoReady) {
+        if (bgVideo.paused) {
+          bgVideo.play().catch(() => {});
+          state.videoPaused = false;
+        } else {
+          bgVideo.pause();
+          state.videoPaused = true;
+          if (state.soundOn && !mediaState.bgmReady) {
+            setSoundEnabled(false);
+          }
         }
       }
       updateMediaControlsUI();
     });
 
-    // 다른 탭을 보는 동안(예: 공식 유튜브 새 탭 열람 시) 사운드 겹침 방지 자동 일시정지
+    // 다른 탭을 보는 동안 사운드 겹침 방지 자동 일시정지
     document.addEventListener("visibilitychange", () => {
       if (!PORTAL_MEDIA_CONFIG.pauseWhenTabHidden) return;
       if (document.hidden) {
         mediaState.wasSoundOnBeforeHide = state.soundOn;
-        mediaState.wasVideoPlayingBeforeHide = mediaState.videoReady && !bgVideo.paused;
-        if (state.soundOn) {
-          clearInterval(mediaState.fadeTimer);
-          bgmAudio.pause();
-          bgVideo.muted = true;
-        }
-        if (mediaState.wasVideoPlayingBeforeHide) {
+        mediaState.wasPlayingBeforeHide = !state.videoPaused;
+        clearInterval(mediaState.fadeTimer);
+        if (mediaState.bgmReady) bgmAudio.pause();
+        if (mediaState.mode === "youtube" && mediaState.ytPlayer && mediaState.ytReady) {
+          try { mediaState.ytPlayer.pauseVideo(); } catch (_) {}
+        } else if (mediaState.mode === "local" && !bgVideo.paused) {
           bgVideo.pause();
         }
       } else {
-        if (mediaState.wasVideoPlayingBeforeHide && !state.videoPaused) {
-          bgVideo.play().catch(() => {});
+        if (mediaState.wasPlayingBeforeHide && !state.videoPaused) {
+          if (mediaState.mode === "youtube" && mediaState.ytPlayer && mediaState.ytReady) {
+            try { mediaState.ytPlayer.playVideo(); } catch (_) {}
+          } else if (mediaState.mode === "local" && mediaState.localVideoReady) {
+            bgVideo.play().catch(() => {});
+          }
         }
         if (mediaState.wasSoundOnBeforeHide && state.soundOn) {
-          if (mediaState.soundSource === "bgm") {
+          if (mediaState.bgmReady) {
             bgmAudio.volume = state.volume;
             bgmAudio.play().catch(() => {});
-          } else if (mediaState.soundSource === "video") {
-            bgVideo.volume = state.volume;
+          } else if (mediaState.mode === "youtube" && mediaState.ytPlayer && mediaState.ytReady) {
+            try {
+              mediaState.ytPlayer.unMute();
+              mediaState.ytPlayer.setVolume(Math.round(state.volume * 100));
+            } catch (_) {}
+          } else if (mediaState.mode === "local") {
             bgVideo.muted = false;
+            bgVideo.volume = state.volume;
           }
         }
       }
     });
 
-    // 선택 옵션: 화면 빈 곳 첫 클릭 시 사운드 자동 활성화
-    if (PORTAL_MEDIA_CONFIG.autoSoundOnFirstClick) {
-      const onFirstInteract = (e) => {
-        if (e.target.closest("a, #soundPill, #videoToggleBtn")) return;
-        document.removeEventListener("click", onFirstInteract);
-        if (!state.soundOn && mediaState.soundSource) {
-          setSoundEnabled(true);
-        }
-      };
-      document.addEventListener("click", onFirstInteract);
+    // =========================================================================
+    // YouTube IFrame Player API Background Engine (끊김 & 추천영상 노출 없는 무한 루프)
+    // =========================================================================
+    function startYouTubeLoopMonitor() {
+      clearInterval(mediaState.ytLoopTimer);
+      mediaState.ytLoopTimer = setInterval(() => {
+        const p = mediaState.ytPlayer;
+        if (!p || !mediaState.ytReady || state.videoPaused) return;
+        try {
+          if (p.getPlayerState() !== 1) return; // 1 === PLAYING
+          const startSec = Math.max(0, Number(PORTAL_MEDIA_CONFIG.startSeconds) || 0);
+          const cfgEnd = Math.max(0, Number(PORTAL_MEDIA_CONFIG.endSeconds) || 0);
+          const dur = Number(p.getDuration()) || 0;
+          const cur = Number(p.getCurrentTime()) || 0;
+
+          // 종료 0.45초 전에 시작 지점으로 되감아 유튜브 종료 추천화면(End screen)과 검은 깜빡임을 방지
+          const effectiveEnd = (cfgEnd > startSec) ? cfgEnd : (dur > 1.5 ? dur - 0.45 : 0);
+          if (effectiveEnd > 0 && cur >= effectiveEnd) {
+            p.seekTo(startSec, true);
+            p.playVideo();
+          }
+        } catch (_) {}
+      }, 240);
     }
 
-    // 배경 영상 후보 순차 탐색 (file:// 로컬 실행 및 GitHub Pages 모두 호환)
-    (function initBackgroundVideo() {
-      // 포스터 이미지 탐색 (있을 때만 적용)
-      (async () => {
-        for (const pUrl of PORTAL_MEDIA_CONFIG.posterCandidates) {
-          const ok = await new Promise(res => {
-            const img = new Image();
-            img.onload = () => res(true);
-            img.onerror = () => res(false);
-            img.src = pUrl;
-          });
-          if (ok) {
-            bgVideo.poster = pUrl;
-            break;
-          }
+    function initYouTubeBackground(videoId) {
+      mediaState.mode = "youtube";
+      mediaState.activeYtId = videoId;
+      mediaState.ytErrorCode = null;
+      setYouTubePosterBackdrop(videoId);
+      updateMediaControlsUI();
+
+      function createPlayer() {
+        const startSec = Math.max(0, Math.floor(Number(PORTAL_MEDIA_CONFIG.startSeconds) || 0));
+        const playerVars = {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+          mute: 1,
+          start: startSec
+        };
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          playerVars.origin = window.location.origin;
         }
-      })();
 
-      const list = PORTAL_MEDIA_CONFIG.videoCandidates || [];
+        mediaState.ytPlayer = new window.YT.Player("ytBgPlayer", {
+          videoId: videoId,
+          playerVars: playerVars,
+          events: {
+            onReady: (ev) => {
+              mediaState.ytReady = true;
+              try {
+                const iframe = ev.target.getIframe();
+                if (iframe) {
+                  iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                  iframe.setAttribute("allow", "autoplay; encrypted-media");
+                  iframe.setAttribute("tabindex", "-1");
+                }
+                ev.target.mute();
+                ev.target.setVolume(Math.round(state.volume * 100));
+                if (startSec > 0) ev.target.seekTo(startSec, true);
+                ev.target.playVideo();
+              } catch (_) {}
+              startYouTubeLoopMonitor();
+              updateMediaControlsUI();
+            },
+            onStateChange: (ev) => {
+              // YT.PlayerState.PLAYING === 1, ENDED === 0
+              if (ev.data === 1) {
+                mediaState.ytErrorCode = null;
+                state.videoPaused = false;
+                setTimeout(() => {
+                  videoBgWrap.classList.add("yt-playing");
+                }, 160);
+                updateMediaControlsUI();
+              } else if (ev.data === 0) {
+                const startSec2 = Math.max(0, Number(PORTAL_MEDIA_CONFIG.startSeconds) || 0);
+                try {
+                  ev.target.seekTo(startSec2, true);
+                  ev.target.playVideo();
+                } catch (_) {}
+              }
+            },
+            onError: (ev) => {
+              mediaState.ytErrorCode = ev.data || 150;
+              videoBgWrap.classList.remove("yt-playing");
+              updateMediaControlsUI();
+            }
+          }
+        });
+      }
+
+      if (window.YT && window.YT.Player) {
+        createPlayer();
+      } else {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") prevReady();
+          createPlayer();
+        };
+        if (!document.getElementById("ytIframeApiScript")) {
+          const tag = document.createElement("script");
+          tag.id = "ytIframeApiScript";
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+        }
+      }
+    }
+
+    function switchLanguageYouTubeIfNeeded(newLang) {
+      if (mediaState.mode !== "youtube") return;
+      const nextId = resolveTargetYouTubeId(newLang);
+      if (!nextId || nextId === mediaState.activeYtId) return;
+
+      mediaState.activeYtId = nextId;
+      mediaState.ytErrorCode = null;
+      setYouTubePosterBackdrop(nextId);
+
+      if (mediaState.ytPlayer && mediaState.ytReady) {
+        const startSec = Math.max(0, Number(PORTAL_MEDIA_CONFIG.startSeconds) || 0);
+        videoBgWrap.classList.remove("yt-playing");
+        try {
+          mediaState.ytPlayer.loadVideoById({ videoId: nextId, startSeconds: startSec });
+          if (state.soundOn && !mediaState.bgmReady) {
+            mediaState.ytPlayer.unMute();
+            mediaState.ytPlayer.setVolume(Math.round(state.volume * 100));
+          } else {
+            mediaState.ytPlayer.mute();
+          }
+          if (state.videoPaused) {
+            mediaState.ytPlayer.pauseVideo();
+          }
+        } catch (_) {}
+      }
+      updateMediaControlsUI();
+    }
+
+    // 로컬 MP4 폴백 (youtubeUrl을 비워두었을 때만 탐색)
+    function initLocalVideoFallback() {
+      const list = PORTAL_MEDIA_CONFIG.localVideoCandidates || [];
       let idx = 0;
-
-      function tryNextVideo() {
+      function tryNext() {
         if (idx >= list.length) return;
-        const candidate = list[idx++];
-        bgVideo.src = candidate;
+        bgVideo.src = list[idx++];
         bgVideo.load();
       }
-
       bgVideo.addEventListener("loadeddata", () => {
-        if (mediaState.videoReady) return;
-        mediaState.videoReady = true;
+        if (mediaState.localVideoReady) return;
+        mediaState.mode = "local";
+        mediaState.localVideoReady = true;
         document.body.classList.add("has-video-bg");
-        videoBgWrap.classList.add("ready");
+        videoBgWrap.classList.add("ready", "local-playing");
         bgVideo.muted = true;
-        bgVideo.play().catch(() => {
-          state.videoPaused = true;
-        });
-        refreshSoundSource();
+        bgVideo.play().catch(() => { state.videoPaused = true; });
         updateMediaControlsUI();
       });
-
       bgVideo.addEventListener("error", () => {
-        if (!mediaState.videoReady) tryNextVideo();
+        if (!mediaState.localVideoReady) tryNext();
       });
+      tryNext();
+    }
 
-      tryNextVideo();
-    })();
-
-    // 별도 BGM 오디오 후보 순차 탐색
-    (function initBackgroundAudio() {
+    // 선택 사항: 별도 MP3 BGM 오버라이드 탐색
+    function initOptionalSeparateBgm() {
+      if (!PORTAL_MEDIA_CONFIG.useSeparateBgmIfPresent) return;
       const list = PORTAL_MEDIA_CONFIG.bgmCandidates || [];
       let idx = 0;
-
-      function tryNextAudio() {
+      function tryNext() {
         if (idx >= list.length) return;
-        const candidate = list[idx++];
-        bgmAudio.src = candidate;
+        bgmAudio.src = list[idx++];
         bgmAudio.load();
       }
-
       bgmAudio.addEventListener("loadedmetadata", () => {
-        if (mediaState.bgmReady) return;
         mediaState.bgmReady = true;
-        // 이미 영상 오디오로 재생 중이었다면 별도 BGM으로 부드럽게 전환
-        if (state.soundOn && mediaState.soundSource === "video") {
-          bgVideo.muted = true;
-          bgmAudio.volume = state.volume;
-          bgmAudio.play().catch(() => {});
-        }
-        refreshSoundSource();
         updateMediaControlsUI();
       });
-
       bgmAudio.addEventListener("error", () => {
-        if (!mediaState.bgmReady) tryNextAudio();
+        if (!mediaState.bgmReady) tryNext();
       });
+      tryNext();
+    }
 
-      tryNextAudio();
-    })();
+    function bootPortalMedia() {
+      // admin.html에서 저장한 대문 배경 설정(window.WUWA_PORTAL_BG)이 있으면 자동 반영
+      const extBg = window.WUWA_PORTAL_BG;
+      if (extBg && extBg.customized) {
+        if (typeof extBg.youtubeUrl === "string") PORTAL_MEDIA_CONFIG.youtubeUrl = extBg.youtubeUrl;
+        if (extBg.youtubeByLang && typeof extBg.youtubeByLang === "object") {
+          PORTAL_MEDIA_CONFIG.youtubeByLang = { ...PORTAL_MEDIA_CONFIG.youtubeByLang, ...extBg.youtubeByLang };
+        }
+        if (typeof extBg.startSeconds === "number") PORTAL_MEDIA_CONFIG.startSeconds = extBg.startSeconds;
+        if (typeof extBg.endSeconds === "number") PORTAL_MEDIA_CONFIG.endSeconds = extBg.endSeconds;
+        if (typeof extBg.videoOpacity === "number") PORTAL_MEDIA_CONFIG.videoOpacity = extBg.videoOpacity;
+        if (typeof extBg.defaultVolume === "number") {
+          PORTAL_MEDIA_CONFIG.defaultVolume = extBg.defaultVolume;
+          if (localStorage.getItem("wuwa_portal_volume") === null) {
+            state.volume = extBg.defaultVolume;
+            volumeSlider.value = String(Math.round(state.volume * 100));
+          }
+        }
+      }
+
+      applyVideoOpacityVar();
+      initOptionalSeparateBgm();
+
+      if (PORTAL_MEDIA_CONFIG.autoSoundOnFirstClick) {
+        const onFirstInteract = (e) => {
+          if (e.target.closest("a, #soundPill, #videoToggleBtn")) return;
+          document.removeEventListener("click", onFirstInteract);
+          if (!state.soundOn && hasPlayableSound()) setSoundEnabled(true);
+        };
+        document.addEventListener("click", onFirstInteract);
+      }
+
+      const targetYtId = resolveTargetYouTubeId(state.lang);
+      if (targetYtId) {
+        initYouTubeBackground(targetYtId);
+      } else {
+        initLocalVideoFallback();
+      }
+    }
 
     // =========================================================================
     // Portal Text & Language Rendering
@@ -1606,24 +1970,32 @@
       btn.addEventListener("click", () => {
         state.lang = btn.dataset.lang;
         try { localStorage.setItem("wuwa_portal_lang", state.lang); } catch (_) {}
+        switchLanguageYouTubeIfNeeded(state.lang);
         renderPortal();
       });
     });
 
-    // Load live video counts from videos.js if available
-    (function loadVideoCounts() {
-      const s = document.createElement("script");
-      s.src = "./videos.js?t=" + Date.now();
-      s.onload = () => {
+    // videos.js 로드 완료 후 등록 영상 수 & 대문 유튜브 배경 설정 동시 초기화
+    (function loadExternalArchiveAndBoot() {
+      let booted = false;
+      function finishBoot() {
+        if (booted) return;
+        booted = true;
         if (Array.isArray(window.WUWA_ARCHIVE_DATA)) {
           const c = { kr: 0, jp: 0, en: 0 };
           for (const v of window.WUWA_ARCHIVE_DATA) {
             if (v && c[v.lang] !== undefined) c[v.lang] += 1;
           }
           state.counts = c;
-          renderPortal();
         }
-      };
+        renderPortal();
+        bootPortalMedia();
+      }
+
+      const s = document.createElement("script");
+      s.src = "./videos.js?t=" + Date.now();
+      s.onload = finishBoot;
+      s.onerror = finishBoot;
       document.head.appendChild(s);
     })();
 

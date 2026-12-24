@@ -1,5 +1,19 @@
-// 명조: 워더링 웨이브 유튜브 아카이브 공식 데이터
+// 명조: 워더링 웨이브 포털 대문 유튜브 배경 & 아카이브 공식 데이터
 // admin.html에서 편집 후 'videos.js 저장 (배포용)'으로 덮어쓰기하세요.
+window.WUWA_PORTAL_BG = {
+  "customized": false,
+  "youtubeUrl": "https://youtu.be/iZOTfaUoMdQ",
+  "youtubeByLang": {
+    "kr": "",
+    "jp": "",
+    "en": ""
+  },
+  "startSeconds": 0,
+  "endSeconds": 0,
+  "videoOpacity": 0.54,
+  "defaultVolume": 0.4
+};
+
 window.WUWA_ARCHIVE_DATA = [
   {
     "id": "kr-1",
