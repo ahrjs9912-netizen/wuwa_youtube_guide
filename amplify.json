@@ -1,0 +1,8 @@
+{
+  "name": "my-static-site",
+  "deploy": {
+    "install": "echo \"skip install\"",
+    "build": "mkdir -p dist && for f in *; do if [ \"$f\" != \"dist\" ] && [ \"$f\" != \"amplify.jsonc\" ]; then cp -r \"$f\" dist/; fi; done",
+    "output_directory": "dist"
+  }
+}
